@@ -781,7 +781,7 @@ export const COLOPHON: SourceGroup[] = [
       'C. G. Jung · portrait, ETH-Bibliothek Zürich, Bildarchiv (Portr_14163). Public domain mark, via Wikimedia Commons.',
       'Karl Marx · photograph by John Jabez Edwin Mayall, 1875. Public domain, via Wikimedia Commons.',
       'Adam Smith · posthumous engraved portrait. Public domain, via Wikimedia Commons.',
-      'Thomas Sankara · photograph dated 6 September 1984. Central Intelligence Agency, public domain (work of the US federal government), via Wikimedia Commons.',
+      'Thomas Sankara in Harlem, 1984 · photograph by Ernest Harsch, published in The Militant, 6 Nov 1987 without copyright notice and never registered, so public domain in the United States (PD-US-1978-89); it may remain in copyright in countries that do not apply the rule of the shorter term. Via Wikimedia Commons.',
       'Zeus of Otricoli · photograph by Marie-Lan Nguyen (Jastrow). Public domain dedication, via Wikimedia Commons.',
       'Bust of Plato after Silanion, Capitoline Museums · photograph © Marie-Lan Nguyen, CC BY 2.5, via Wikimedia Commons.',
       'Buzz Aldrin on the Moon · NASA photograph AS11-40-5903 (Neil Armstrong), 1969. Public domain.',

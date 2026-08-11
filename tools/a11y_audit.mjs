@@ -125,10 +125,10 @@ const browser = await chromium.launch({ headless: false })
   await page.evaluate(() => document.querySelector('#ledger')?.scrollIntoView({ block: 'center' }))
   await sleep(500)
   const wing = await page.evaluate(() => ({
-    rows: document.querySelectorAll('.ledger-row').length,
+    rows: document.querySelectorAll('.ledger-room').length,
     mechs: document.querySelectorAll('.mech').length,
     log: document.querySelectorAll('.case-entry').length,
-    headings: document.querySelectorAll('.ledger-row .lr-name').length,
+    headings: document.querySelectorAll('.ledger-room .lr-layer').length,
   }))
   check('ledger wall renders every layer without interaction', wing.rows === 5, `${wing.rows} rows`)
   check('mechanism room renders every exhibit', wing.mechs === 4, `${wing.mechs} exhibits`)

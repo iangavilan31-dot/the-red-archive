@@ -1210,15 +1210,10 @@
 
   .ch-h2-ink { text-align: left; }
 
-  /* filed note: a cream scrim keeps the intro legible where it crosses the bust */
-  .myth-deck {
-    position: relative;
-    inset: auto;
-    margin: 2rem 0 0;
-    background: rgb(240 233 219 / 0.93);
-    padding: 1rem 1.1rem;
-    box-shadow: var(--shadow-paper-flat);
-  }
+  /* the intro sits on the paper ground, never in a box: the bust ends above it */
+  .myth-deck { position: relative; inset: auto; margin: 2rem 0 0; }
+
+  .myth-zeus { margin-bottom: -1rem; }
 
   .ch-hero-myth { min-height: 0; padding-bottom: 3rem; }
 
@@ -1247,13 +1242,16 @@
   .rumor-ghost { font-size: clamp(7rem, 30vw, 12rem); top: -2svh; bottom: auto; left: auto; right: 0.5rem; }
 
   /* the wings stack: layer label above, then the two sides in sequence */
-  .ledger-row { grid-template-columns: 1fr; gap: 1.2rem; }
+  .ledger-room.is-red-lead,
+  .ledger-room.is-black-lead { grid-template-columns: 1fr; gap: 1rem; }
 
-  .lr-layer { flex-direction: row; align-items: baseline; gap: 0.8rem; }
-
-  .lr-num { font-size: 2.4rem; }
+  .lr-num { font-size: 2.6rem; }
 
   .lr-line { max-width: none; }
+
+  .ledger-door { grid-template-columns: 1fr; gap: 0.2rem; }
+
+  .ld-left { text-align: left; }
 
   .mech-intro { grid-template-columns: 1fr; gap: 1.4rem; align-items: start; }
 
@@ -1282,9 +1280,13 @@
 
   .board-grid { grid-template-columns: 1fr 1fr; }
 
-  .clip { max-width: none; }
+  .clip { max-width: 100%; }
 
-  .clip:nth-child(n) { margin-top: 0.6rem; margin-left: 0; }
+  .clip:nth-child(n) { margin-top: 0.6rem; margin-left: 0; rotate: 0deg; }
+
+  .clip-title { font-size: clamp(1.9rem, 8.6vw, 2.9rem); }
+
+  .clip:first-child .clip-title { font-size: clamp(2.1rem, 9.6vw, 3.2rem); }
 }
 
 @media (max-width: 560px) {
@@ -1344,7 +1346,38 @@
 
 @media (min-width: 1900px) {
   /* ultrawide: cap line lengths, keep the collage dense, let the room breathe */
-  .ch-head, .spread, .clip-row, .ch-hero-rumor { max-width: 1720px; margin-inline: auto; }
+  .ch-head, .spread, .ch-hero-rumor { max-width: 1720px; margin-inline: auto; }
+
+  /* the extra canvas has to buy amplitude, not margin: the headline stack,
+     the wings and the exhibit numerals all grow with it */
+  .clip-row { max-width: 2100px; }
+
+  .clip { max-width: min(84rem, 100%); }
+
+  .clip-title { font-size: clamp(4.6rem, 3.6vw, 6.4rem); }
+
+  .clip:first-child .clip-title { font-size: clamp(6.6rem, 5.4vw, 9.5rem); }
+
+  .clip-teaser { font-size: 1.45rem; max-width: 58ch; }
+
+  .clip:nth-child(5n + 3) { margin-left: clamp(16rem, 22vw, 26rem); }
+
+  .ledger, .ledger-door, .ledger-door-note, .ledger-note,
+  .mechs, .mech-intro, .case, .wing-mark { max-width: 2100px; }
+
+  .ld-side { font-size: clamp(5.6rem, 6.4vw, 9rem); }
+
+  .lr-num { font-size: clamp(7rem, 8vw, 11rem); }
+
+  .mech-title { font-size: clamp(3.4rem, 3.4vw, 5rem); }
+
+  .mech-stand { font-size: clamp(1.7rem, 1.7vw, 2.5rem); max-width: 34ch; }
+
+  .mech-body p { font-size: 1.32rem; }
+
+  .case-title { font-size: clamp(8rem, 8.5vw, 12rem); }
+
+  .ce-text, .case-close { font-size: 1.32rem; }
 
   .board { max-width: 1620px; }
 

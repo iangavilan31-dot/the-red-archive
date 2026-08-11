@@ -3,7 +3,6 @@
    the artifact. Click still opens the reading panel. */
 .clip-row {
   display: grid;
-  justify-items: start;
   gap: clamp(1.8rem, 5vh, 3.6rem);
   padding: var(--sect) var(--gutter) calc(var(--sect) * 0.8);
   max-width: 1560px;
@@ -13,9 +12,12 @@
 .clip {
   position: relative;
   text-align: left;
-  max-width: 64rem;
+  min-width: 0;
+  max-width: min(64rem, 100%);
   transition: transform var(--dur) var(--ease-quart);
 }
+
+.clip-title, .clip-teaser, .clip-kicker { overflow-wrap: anywhere; }
 
 /* staggered like posters slid across a table, never a table of rows */
 .clip:nth-child(5n + 1) { rotate: -0.5deg; }
@@ -307,76 +309,130 @@
 
 .wm-rule { flex: 1; height: 1px; background: rgb(217 210 197 / 0.22); }
 
-/* ── Wing A: the ledger wall ───────────────────────────────────── */
-.ledger {
+/* ── Wing A: the ledger rooms ──────────────────────────────────────
+   The two walls are named ONCE, at the door. Then five rooms, each with
+   its own composition: the leading side alternates and takes more space,
+   because the sides were never equal. */
+.ledger-door {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(0.8rem, 2.5vw, 2.5rem);
   max-width: 1500px;
   margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.ld-side {
+  font-family: var(--f-display);
+  font-size: clamp(1.6rem, 0.6rem + 4.4vw, 5.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.ld-left { color: var(--blood-hot); text-align: right; }
+.ld-right { color: var(--paper); }
+
+.ld-vs {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(0.9rem, 0.8rem + 0.6vw, 1.4rem);
+  color: var(--dirty-dim);
+}
+
+.ledger-door-note {
+  max-width: 1500px;
+  margin: 1.2rem auto 0;
+  padding: 0 var(--gutter);
+  font-family: var(--f-serif);
+  font-size: clamp(1rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--dirty);
+  max-width: 56ch;
+  padding-left: var(--gutter);
+}
+
+.ledger {
+  max-width: 1500px;
+  margin: clamp(2rem, 6vh, 4rem) auto 0;
   padding: 0 var(--gutter);
   scroll-margin-top: 5rem;
 }
 
-.ledger-row {
+.ledger-room {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(9rem, 15%) 1fr 1fr;
-  gap: clamp(1.6rem, 4vw, 4rem);
-  padding: clamp(2rem, 5vh, 3.6rem) 0;
-  border-top: 1px solid rgb(217 210 197 / 0.16);
+  gap: clamp(1.2rem, 3vw, 3rem);
+  padding: clamp(2.4rem, 7vh, 5rem) 0;
 }
 
-.ledger-row:last-child { border-bottom: 1px solid rgb(217 210 197 / 0.16); }
+/* the lead side takes the wide column; the answer sits narrower beside it */
+.ledger-room.is-red-lead { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.ledger-room.is-black-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
 
 .lr-layer {
+  grid-column: 1 / -1;
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  align-items: baseline;
+  gap: 1rem;
   font-family: var(--f-mono);
   font-size: var(--label);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.24em;
   color: var(--dirty-dim);
+  margin-bottom: 0.4rem;
 }
 
 .lr-num {
   font-family: var(--f-display);
-  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-size: clamp(3rem, 7vw, 7rem);
   line-height: 0.8;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: transparent;
-  -webkit-text-stroke: 2px rgb(217 210 197 / 0.4);
+  -webkit-text-stroke: 2px rgb(217 210 197 / 0.32);
 }
 
-.lr-name {
-  font-family: var(--f-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.8rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  margin-bottom: 1rem;
+/* the room's walls: the red side carries its colour as a ground, not a label */
+.lr-side {
+  position: relative;
+  padding: clamp(1.2rem, 2.6vw, 2.2rem) clamp(1.2rem, 2.6vw, 2.4rem);
 }
 
-.lr-side[data-side='communism'] .lr-name { color: var(--blood-hot); }
-.lr-side[data-side='capitalism'] .lr-name { color: var(--paper); }
+.lr-side[data-side='communism'] {
+  background: linear-gradient(105deg, rgb(94 14 24 / 0.5), rgb(94 14 24 / 0.12) 78%, transparent);
+  border-left: 4px solid var(--blood-hot);
+}
+
+.lr-side[data-side='capitalism'] {
+  background: linear-gradient(255deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.2) 78%, transparent);
+  border-left: 4px solid rgb(217 210 197 / 0.35);
+}
 
 .lr-line {
-  position: relative;
   font-family: var(--f-serif);
-  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
-  line-height: 1.6;
+  font-size: clamp(1.02rem, 0.95rem + 0.42vw, 1.32rem);
+  line-height: 1.55;
   color: var(--dirty);
-  padding-left: 1.3rem;
   margin-bottom: 0.9rem;
   max-width: 46ch;
 }
 
-.lr-line::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.75em;
-  width: 0.7rem;
-  height: 2px;
-  background: var(--blood);
+.lr-line:last-child { margin-bottom: 0; }
+
+/* the lead side of each room speaks a size louder */
+.is-red-lead .lr-side[data-side='communism'] .lr-line,
+.is-black-lead .lr-side[data-side='capitalism'] .lr-line {
+  font-size: clamp(1.15rem, 1rem + 0.85vw, 1.7rem);
+  line-height: 1.45;
+  color: var(--paper);
 }
 
-.lr-side[data-side='capitalism'] .lr-line::before { background: rgb(217 210 197 / 0.5); }
+/* below laptop the rooms stack: two columns at tablet crushes the measure to ~28ch */
+@media (max-width: 1000px) {
+  .ledger-room.is-red-lead,
+  .ledger-room.is-black-lead { grid-template-columns: 1fr; gap: 1rem; }
+
+  .lr-line { max-width: none; }
+}
 
 .ledger-note {
   max-width: 1500px;
@@ -487,20 +543,38 @@
   border-block: 1px solid rgb(217 210 197 / 0.18);
 }
 
-/* wide: the figure moves into its own rail beside the argument */
+/* wide: the exhibit figure claims its own rail beside the argument, at plate scale */
 @media (min-width: 1100px) {
-  .mech { grid-template-columns: minmax(5rem, 8%) minmax(0, 1.5fr) minmax(0, 1fr); }
+  .mech { grid-template-columns: minmax(5rem, 7%) minmax(0, 1.25fr) minmax(0, 1fr); }
 
-  .mech-figure {
+  /* .mech > :not(.mech-num) outranks a bare .mech-figure, so match its weight */
+  .mech > .mech-figure {
     grid-column: 3;
     grid-row: 2 / span 3;
+    align-self: center;
     margin: 0;
-    padding: 0 0 0 clamp(1.5rem, 3vw, 3rem);
+    padding: clamp(1.4rem, 2.4vw, 2.4rem) 0 clamp(1.4rem, 2.4vw, 2.4rem) clamp(1.5rem, 3vw, 3rem);
     border-block: 0;
-    border-left: 1px solid rgb(217 210 197 / 0.18);
+    border-left: 4px solid var(--blood-deep);
   }
 
-  .mf-big { font-size: clamp(2.4rem, 3.4vw, 4.4rem); }
+  .mf-big { font-size: clamp(3rem, 4.6vw, 6.4rem); }
+
+  /* an exhibit with no number gets the archive's mark instead of a void */
+  .mech:not(:has(.mech-figure))::after {
+    content: attr(data-mark);
+    grid-column: 3;
+    grid-row: 2 / span 3;
+    align-self: center;
+    font-family: var(--f-display);
+    font-size: clamp(6rem, 11vw, 15rem);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(140 20 32 / 0.4);
+    padding-left: clamp(1.5rem, 3vw, 3rem);
+    pointer-events: none;
+  }
 }
 
 .mf-big {
@@ -682,13 +756,10 @@
   pointer-events: none;
 }
 
-/* tablet: the astronaut steps back so he never crowds the nav or covers the claim */
-@media (max-width: 1100px) {
-  .board-subject {
-    width: clamp(76px, 9vw, 120px);
-    top: 0.6rem;
-    right: 0.4rem;
-  }
+/* below laptop the exhibit figure is dropped: at these widths its caption
+   cannot clear the cutout, and a half-covered label reads as a bug */
+@media (max-width: 1000px) {
+  .board-subject { display: none; }
 }
 
 .board-subject img { filter: drop-shadow(-8px 10px 20px rgb(0 0 0 / 0.6)); }
