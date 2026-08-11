@@ -1,0 +1,46 @@
+/* ── Design tokens ─────────────────────────────────────────────── */
+:root {
+  /* color roles (see DESIGN.md) */
+  --ink-room: oklch(0.16 0.008 60);
+  --ink-room-deep: oklch(0.12 0.006 60);
+  --ink: oklch(0.24 0.012 50);
+  --ink-soft: oklch(0.34 0.012 50);
+  --paper: oklch(0.92 0.028 85);
+  --paper-dim: oklch(0.85 0.032 80);
+  --paper-shadow: oklch(0.72 0.035 75);
+  --dirty: oklch(0.8 0.015 75);
+  --dirty-dim: oklch(0.62 0.015 75);
+  --blood: oklch(0.42 0.155 22);
+  --blood-deep: oklch(0.33 0.13 22);
+  --blood-hot: oklch(0.55 0.2 26);
+  --gold: oklch(0.68 0.08 85);
+  --slate: oklch(0.58 0.05 240);
+
+  /* type */
+  --f-display: 'Archivo Black', 'Arial Black', sans-serif;
+  --f-body: 'Inter', 'Segoe UI', sans-serif;
+  --f-serif: 'Old Standard TT', 'Georgia', serif;
+  --f-mono: 'IBM Plex Mono', 'Consolas', monospace;
+  --f-hand: 'Caveat', cursive;
+
+  --display-xl: clamp(3.4rem, 12.5vw, 15rem);
+  --display-lg: clamp(2.6rem, 9vw, 10rem);
+  --display-md: clamp(1.6rem, 4.2vw, 3.6rem);
+  --body: clamp(1rem, 0.95rem + 0.3vw, 1.17rem);
+  --small: clamp(0.8rem, 0.76rem + 0.15vw, 0.92rem);
+  --label: clamp(0.7rem, 0.66rem + 0.12vw, 0.8rem);
+
+  /* space & rhythm */
+  --gutter: clamp(1.25rem, 4.5vw, 5.5rem);
+  --sect: clamp(5rem, 14vh, 11rem);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --dur: 0.55s;
+
+  /* materials */
+  --shadow-paper: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-paper-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 44px rgb(0 0 0 / 0.45);
+  --shadow-paper-flat: 0 1px 3px rgb(0 0 0 / 0.22), 0 5px 14px rgb(0 0 0 / 0.16);
+}

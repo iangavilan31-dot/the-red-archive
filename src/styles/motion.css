@@ -1,0 +1,87 @@
+/* ── Scroll reveals ────────────────────────────────────────────── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.8s var(--ease-quart), transform 0.8s var(--ease-quart);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+/* paper objects settle: rise + a last few degrees of rotation to rest */
+[data-reveal='paper'] { transform: translateY(30px) rotate(1.6deg) scale(0.985); }
+
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* parallax layers are transform-driven from JS via --py */
+[data-depth] { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+
+/* elements that both reveal and parallax: compose transforms */
+[data-depth][data-reveal] { transform: translate3d(0, calc(var(--py, 0px) + 34px), 0); }
+[data-depth][data-reveal].is-in { transform: translate3d(0, var(--py, 0px), 0); }
+
+/* cursor lift: paper leans a few px toward a nearby pointer */
+[data-lift] {
+  transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0);
+  will-change: transform;
+}
+
+/* red thread draw */
+.thread-path {
+  stroke-dasharray: var(--thread-len, 1200);
+  stroke-dashoffset: var(--thread-len, 1200);
+  transition: stroke-dashoffset 1.6s var(--ease-quart);
+}
+
+.is-in .thread-path, .thread.is-in .thread-path { stroke-dashoffset: 0; }
+
+/* board threads draw in when pinned */
+.board-threads path {
+  stroke-dasharray: var(--len, 600);
+  stroke-dashoffset: var(--len, 600);
+  animation: thread-draw 0.55s var(--ease-quart) forwards;
+}
+
+@keyframes thread-draw { to { stroke-dashoffset: 0; } }
+
+/* ── Reduced motion: full experience, zero movement ────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001s !important;
+  }
+
+  [data-reveal] { opacity: 1; transform: none; }
+
+  [data-depth] { transform: none; }
+
+  .opening { height: auto; }
+
+  .opening-pin { position: relative; height: 100svh; }
+
+  .opening-redline { transform: scaleX(1); opacity: 1; }
+
+  .opening-sheet, .opening-portrait, .opening-cat, .opening-sub,
+  .opening-cta, .opening-h1 span {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    animation: none !important;
+  }
+
+  .scatter-frag {
+    opacity: 0.5;
+    transform: translate(-50%, -50%)
+      translate3d(calc(var(--fx) * 1vw), calc(var(--fy) * 1vh), 0)
+      rotate(calc(var(--fr) * 1deg));
+  }
+
+  .cave-step { opacity: 1; }
+
+  .thread-path { stroke-dashoffset: 0 !important; }
+
+  .board-threads path { stroke-dashoffset: 0; animation: none; }
+
+  .if-quote, .if-peek img { opacity: 1; translate: 0 0; }
+}
