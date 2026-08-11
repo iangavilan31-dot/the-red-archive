@@ -1,70 +1,49 @@
-/** Ideology comparison dossier: folder tabs over a two-column sheet. */
-import { DOSSIER } from './data/content'
+/** Chapter III wings: the ledger wall, the mechanism room, the Sankara case log.
+ *  Everything is walked through by scrolling; nothing hides behind a tab. */
+import { DOSSIER, MECHANISMS, SANKARA_LOG } from './data/content'
 
-export function initDossier(): void {
-  const tablist = document.querySelector<HTMLElement>('.dossier-tabs')
-  const panelC = document.getElementById('dossier-panel-communism')!
-  const panelK = document.getElementById('dossier-panel-capitalism')!
-  if (!tablist) return
-
-  let active = DOSSIER[0].id
-  const tabs = new Map<string, HTMLButtonElement>()
-
-  const render = (rowId: string, instant = false) => {
-    const row = DOSSIER.find((r) => r.id === rowId)!
-    const fill = () => {
-      panelC.innerHTML = row.communism.map((p) => `<p>${p}</p>`).join('')
-      panelK.innerHTML = row.capitalism.map((p) => `<p>${p}</p>`).join('')
-      panelC.classList.remove('is-swapping')
-      panelK.classList.remove('is-swapping')
-    }
-    if (instant) {
-      fill()
-      return
-    }
-    panelC.classList.add('is-swapping')
-    panelK.classList.add('is-swapping')
-    window.setTimeout(fill, 220)
+export function initSystemWing(): void {
+  const ledger = document.getElementById('ledger')
+  if (ledger) {
+    ledger.innerHTML = DOSSIER.map(
+      (row, i) => `
+      <section class="ledger-row" data-row="${row.id}">
+        <p class="lr-layer"><span class="lr-num">${String(i + 1).padStart(2, '0')}</span>${row.label}</p>
+        <div class="lr-side" data-side="communism">
+          <h3 class="lr-name">COMMUNISM</h3>
+          ${row.communism.map((p) => `<p class="lr-line">${p}</p>`).join('')}
+        </div>
+        <div class="lr-side" data-side="capitalism">
+          <h3 class="lr-name">CAPITALISM</h3>
+          ${row.capitalism.map((p) => `<p class="lr-line">${p}</p>`).join('')}
+        </div>
+      </section>`
+    ).join('')
   }
 
-  DOSSIER.forEach((row, i) => {
-    const tab = document.createElement('button')
-    tab.className = 'dossier-tab'
-    tab.type = 'button'
-    tab.role = 'tab'
-    tab.id = `dossier-tab-${row.id}`
-    tab.textContent = row.label
-    tab.setAttribute('aria-selected', String(i === 0))
-    tab.tabIndex = i === 0 ? 0 : -1
-    tab.addEventListener('click', () => select(row.id))
-    tab.addEventListener('keydown', (e) => {
-      const idx = DOSSIER.findIndex((r) => r.id === active)
-      let next = -1
-      if (e.key === 'ArrowRight') next = (idx + 1) % DOSSIER.length
-      if (e.key === 'ArrowLeft') next = (idx - 1 + DOSSIER.length) % DOSSIER.length
-      if (e.key === 'Home') next = 0
-      if (e.key === 'End') next = DOSSIER.length - 1
-      if (next >= 0) {
-        e.preventDefault()
-        select(DOSSIER[next].id)
-        tabs.get(DOSSIER[next].id)!.focus()
-      }
-    })
-    tabs.set(row.id, tab)
-    tablist.appendChild(tab)
-  })
-
-  const select = (rowId: string) => {
-    if (rowId === active) return
-    active = rowId
-    tabs.forEach((tab, id) => {
-      tab.setAttribute('aria-selected', String(id === rowId))
-      tab.tabIndex = id === rowId ? 0 : -1
-    })
-    render(rowId)
+  const mechs = document.getElementById('mechs')
+  if (mechs) {
+    mechs.innerHTML = MECHANISMS.map(
+      (m) => `
+      <article class="mech" id="${m.id}">
+        <p class="mech-num" aria-hidden="true">${m.num}</p>
+        <h4 class="mech-title">${m.title}</h4>
+        <p class="mech-stand">${m.standfirst}</p>
+        <div class="mech-body">${m.body.map((p) => `<p>${p}</p>`).join('')}</div>
+        ${
+          m.figure
+            ? `<div class="mech-figure"><span class="mf-big">${m.figure.big}</span><span class="mf-small">${m.figure.small}</span></div>`
+            : ''
+        }
+        <p class="mech-src">${m.source}</p>
+      </article>`
+    ).join('')
   }
 
-  panelC.setAttribute('aria-labelledby', 'dossier-tab-definition')
-  panelK.setAttribute('aria-labelledby', 'dossier-tab-definition')
-  render(active, true)
+  const log = document.getElementById('case-log')
+  if (log) {
+    log.innerHTML = SANKARA_LOG.map(
+      (e) => `<li class="case-entry"><span class="ce-year">${e.year}</span><span class="ce-text">${e.text}</span></li>`
+    ).join('')
+  }
 }

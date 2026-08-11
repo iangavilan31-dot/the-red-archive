@@ -8,14 +8,14 @@ import './styles/motion.css'
 import { initReveals, initThreads, initParallax, initLift, initCaveDraw, initMasthead } from './motion/engine'
 import { initPanel } from './panel'
 import { initClips } from './clips'
-import { initDossier } from './dossier'
+import { initSystemWing } from './dossier'
 import { initBoard } from './board'
 import { initSorter } from './sorter'
 import { COLOPHON } from './data/content'
 
 const panel = initPanel()
 initClips(panel.open)
-initDossier()
+initSystemWing()
 initBoard()
 initSorter()
 

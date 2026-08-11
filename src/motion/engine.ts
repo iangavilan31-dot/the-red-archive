@@ -17,7 +17,8 @@ const restarts: Array<() => void> = []
 export function initReveals(): void {
   const auto = document.querySelectorAll(
     '.lede, .spread-copy > p, .jung-block, .thread-note, .rumor-fact, ' +
-    '.dossier, .board-head, .system-quote, .system-deck, .cave, ' +
+    '.ledger-row, .mech, .mech-intro, .case-head, .case-quote, .case-entry, ' +
+    '.board-head, .system-quote, .system-deck, .cave, ' +
     '.closing-line, .closing-mark, .ev-card, .index-kicker, .colophon-group, ' +
     '.myth-deck, .question-deck, .sorter-bin'
   )

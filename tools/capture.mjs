@@ -30,7 +30,9 @@ const SECTIONS = [
   ['07-cave', '.cave'],
   ['08-myth-artifacts', '.myth-artifacts'],
   ['09-system-split', '.system-split'],
-  ['10-dossier', '.dossier'],
+  ['10-ledger', '#ledger'],
+  ['10b-mechanism', '.mechs'],
+  ['10c-sankara', '.case'],
   ['11-rumor-hero', '#ch-rumor'],
   ['12-board', '.board'],
   ['13-question', '#ch-question'],
@@ -92,12 +94,10 @@ async function captureViewport(browser, name, vp) {
     await page.keyboard.press('Escape')
     await sleep(400)
 
-    // dossier tab
-    await page.locator('.dossier').scrollIntoViewIfNeeded()
-    await sleep(500)
-    await page.locator('.dossier-tab').nth(2).click()
+    // mechanism room exhibit in place
+    await page.evaluate(() => document.querySelector('#mech-calculation')?.scrollIntoView({ block: 'center', behavior: 'instant' }))
     await sleep(650)
-    await page.screenshot({ path: join(dir, 'i3-dossier-practice.png') })
+    await page.screenshot({ path: join(dir, 'i3-mechanism.png') })
 
     // evidence board: pin 4 cards + lamp
     await page.locator('.board').scrollIntoViewIfNeeded()

@@ -263,20 +263,42 @@
       </header>
 
       <div class="ch-body">
-        <div class="dossier scene" data-scene="dossier" aria-label="Ideology comparison dossier">
-          <div class="dossier-tabs" role="tablist" aria-label="Comparison layers"></div>
-          <div class="dossier-sheet">
-            <div class="dossier-col" data-side="communism">
-              <h3 class="dossier-name">COMMUNISM</h3>
-              <div class="dossier-content" role="tabpanel" id="dossier-panel-communism" aria-live="polite"></div>
-            </div>
-            <div class="dossier-spine" aria-hidden="true"></div>
-            <div class="dossier-col" data-side="capitalism">
-              <h3 class="dossier-name">CAPITALISM</h3>
-              <div class="dossier-content" role="tabpanel" id="dossier-panel-capitalism" aria-live="polite"></div>
-            </div>
+        <!-- WING A · the ledger: five layers, walked through, not clicked through -->
+        <div class="wing-mark" aria-hidden="true"><span>WING A</span><span class="wm-rule"></span><span>THE LEDGER</span></div>
+        <div class="ledger" id="ledger" aria-label="Communism and capitalism compared, layer by layer"></div>
+        <p class="ledger-note">A system’s promise and its practice are different documents. File both.</p>
+
+        <!-- WING B · the mechanism room -->
+        <div class="wing-mark" aria-hidden="true"><span>WING B</span><span class="wm-rule"></span><span>THE MECHANISM ROOM</span></div>
+        <div class="mech-intro">
+          <h3 class="mech-intro-h">WHY THE PLAN<br />COULD NOT COMPUTE</h3>
+          <p>The interesting question is not whether the planned economies failed. It is
+            <em>by what mechanism</em>. Four answers, each from the scholarship rather than the slogans,
+            and one of them written by a communist.</p>
+        </div>
+        <div class="mechs" id="mechs"></div>
+
+        <!-- WING C · the counter-exhibit -->
+        <div class="wing-mark" aria-hidden="true"><span>WING C</span><span class="wm-rule"></span><span>COUNTER-EXHIBIT</span></div>
+        <div class="case scene" data-scene="case" aria-labelledby="case-title">
+          <div class="case-head">
+            <p class="case-kicker">CASE FILE 03-F · BURKINA FASO · 1983–1987</p>
+            <h3 class="case-title" id="case-title">THOMAS<br />SANKARA</h3>
+            <p class="case-stand">A file has to be able to cut against the file next door. This one does.</p>
           </div>
-          <p class="dossier-note">A system’s promise and its practice are different documents. File both.</p>
+          <figure class="case-figure" data-depth="0.1">
+            <img src="/portraits/sankara.webp" alt="Thomas Sankara, photographed 6 September 1984" width="651" height="795" loading="lazy" />
+            <figcaption>EXHIBIT B · 6 SEPT 1984<br />CENTRAL INTELLIGENCE AGENCY, PUBLIC DOMAIN</figcaption>
+          </figure>
+          <blockquote class="case-quote">
+            <p>“Debt cannot be repaid, first because if we don’t repay, lenders will not die.
+              That is for sure. But if we repay, we are going to die. That is also for sure.”</p>
+            <cite>OAU SUMMIT, ADDIS ABABA, 29 JULY 1987 · TR. VIEWPOINT, 2018</cite>
+          </blockquote>
+          <ol class="case-log" id="case-log"></ol>
+          <p class="case-close">Eleven weeks after that speech he was dead. What the file proves is
+            narrower than either side wants: not that the plan computes after all, but that the failures
+            in Wing B belong to <em>particular states</em>, and the archive has to say which ones it means.</p>
         </div>
 
         <div class="clip-row" data-clip-group="system"></div>

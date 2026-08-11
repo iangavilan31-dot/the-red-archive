@@ -327,6 +327,33 @@ export const DOCS: Doc[] = [
       'E. A. G. Robinson, Monopoly, 1941 (the sourced ancestor sentence).',
     ],
   },
+  {
+    id: 'sys-sankara',
+    group: 'system',
+    kicker: 'CASE 03-F · COUNTER-EXHIBIT',
+    title: 'FOUR YEARS IN BURKINA FASO',
+    teaser: 'The file that complicates the file: what a revolution did before it was shot.',
+    tag: 'documented',
+    quote: {
+      text: '“Under its current form, controlled and dominated by imperialism, debt is a skillfully managed reconquest of Africa, intended to subjugate its growth and development through foreign rules.”',
+      cite: 'THOMAS SANKARA · OAU SUMMIT, ADDIS ABABA, 29 JULY 1987 · TR. VIEWPOINT, 2018',
+    },
+    body: [
+      'The archive files the Soviet record honestly, which means it must file this one too. Between August 1983 and October 1987, a government that called itself revolutionary vaccinated over a million children in fifteen days, took national immunization coverage from roughly 17 percent to about 77 percent, ran mass literacy and reforestation campaigns, and put five women in full cabinet posts in a country that had never seen one.',
+      'Its president sold the government Mercedes fleet, made the Renault 5 the ministerial car, and declared assets of about $450 a month, a part-paid villa, four bicycles, three guitars and a broken refrigerator. In Addis Ababa he asked the heads of state of Africa to refuse the debt together, and was very nearly alone in the room.',
+      'Three corrections the popular telling needs: the vaccination figure is <em>over one million</em> children, not the 2.5 million that circulates without a source; the campaigns against forced marriage and female genital cutting were public mobilization, not statute (the criminal ban came in 1996); and polygamy was never banned, it was retained in the 1989 family code.',
+      'Eleven weeks after Addis Ababa he was dead, killed with twelve associates in the coup that installed Blaise Compaoré for the next 27 years. In 2022 a military tribunal convicted Compaoré in absentia of complicity in the murder.',
+      'What this file proves is narrower than either side wants. It does not repeal the calculation problem, and four years is too short to test an economy. It does establish that the failures catalogued next door were the failures of <em>particular states</em>, and that the archive has to say which ones it means.',
+    ],
+    sources: [
+      'Kessler, Favin & Meléndez, "Speeding up child immunization," World Health Forum 8(2), WHO, 1987 (the 1984 campaign presented as a model); Salubritas, 1985.',
+      'Sankara’s asset declaration to the People’s Commission for the Prevention of Corruption, 19 February 1987.',
+      'Speech to the OAU summit, Addis Ababa, 29 July 1987; English translation, Viewpoint Magazine, 1 February 2018, from the recorded address and the Documenta 14 translation. French transcript via thomassankara.net / CADTM.',
+      'Ernest Harsch, Thomas Sankara: An African Revolutionary (Ohio University Press, 2014); Brian J. Peterson, Thomas Sankara: A Revolutionary in Cold War Africa (Indiana University Press, 2021).',
+      'Law 43/96/ADP (Burkina Faso, 1996) criminalizing excision; Zatu An VII 13 (family code, 16 Nov 1989), which retained polygamy as a lawful option.',
+      'Verdict of the military tribunal, Ouagadougou, 6 April 2022 (trial opened 11 October 2021).',
+    ],
+  },
 
   // ─── FILE 04 · THE RUMOR ──────────────────────────────────────────────
   {
@@ -612,6 +639,91 @@ export const DOSSIER: DossierRow[] = [
   },
 ]
 
+// ─── The Mechanism Room (why the plan could not compute) ────────────────
+// Four documented failure mechanisms, each from the scholarship rather than
+// from slogans. The critique is structural, not moral: these are the reasons
+// planned economies malfunctioned in the specific ways they did.
+
+export interface Mechanism {
+  id: string
+  num: string
+  title: string
+  standfirst: string
+  body: string[]
+  figure?: { big: string; small: string }
+  source: string
+}
+
+export const MECHANISMS: Mechanism[] = [
+  {
+    id: 'mech-calculation',
+    num: 'I',
+    title: 'THE PLANNER’S DESK',
+    standfirst: 'Nobody could know enough. Not because they were fools, because the arithmetic was impossible.',
+    body: [
+      'In 1920 Ludwig von Mises argued that abolishing private ownership of the means of production abolishes the market for them, and with it the money prices that tell you what anything costs. Without prices, a planner comparing two production plans has no common unit to compare them in.',
+      'Hayek added the harder half in 1945: the knowledge required is <em>not</em> in one place to be gathered. It exists as dispersed scraps held by individuals, most of it local, temporary, and never written down.',
+      'The Soviet planners eventually conceded the scale. By the mid-1980s Gosplan could draw up material balances for about 2,000 goods in its annual plans; counting Gossnab and the industrial ministries, roughly 200,000 products were tracked. The economy produced some 24 million distinct items.',
+    ],
+    figure: { big: '24,000,000', small: 'PRODUCTS MADE · 2,000 BALANCED BY GOSPLAN' },
+    source: 'O. Yun, Improvement of Soviet Economic Planning, 1988, p. 55 (via Cottrell & Cockshott, 1993); Alec Nove put identifiably distinct products at ~12 million.',
+  },
+  {
+    id: 'mech-budget',
+    num: 'II',
+    title: 'THE SOFT BUDGET',
+    standfirst: 'A firm that cannot fail cannot learn.',
+    body: [
+      'The Hungarian economist Janos Kornai named the mechanism that kept failing enterprises alive: the <em>soft budget constraint</em>. A state enterprise expected rescue if it got into serious financial trouble, through subsidies, soft credit, tax concessions, or an administered price rise.',
+      'The damage is not the rescue. It is the expectation of rescue, which changes behavior before any trouble arrives. Losses stop carrying information. Managers hoard inputs and labor against future shortage, which produces the shortage they were hoarding against.',
+      'Kornai called the result a <em>shortage economy</em>: queues, waiting lists, and what he termed forced substitution, buyers settling for goods other than the ones they wanted.',
+    ],
+    source: 'Janos Kornai, Economics of Shortage (North-Holland, 1980); "The Soft Budget Constraint," Acta Oeconomica, 2014; The Socialist System (Princeton, 1992).',
+  },
+  {
+    id: 'mech-class',
+    num: 'III',
+    title: 'THE NEW CLASS',
+    standfirst: 'The state that was supposed to wither away hired instead.',
+    body: [
+      'Milovan Djilas was Tito’s heir apparent until he wrote that the party bureaucracy had itself become a new ruling and exploiting class, its privilege resting on a collective administrative monopoly over property held in the people’s name.',
+      'Stripped of his posts in 1954, he was already serving three years for supporting the Hungarian uprising when <em>The New Class</em> was smuggled out and published in New York in 1957. A Yugoslav court added seven years for writing it. He was not finally free until the last day of 1966.',
+      'The charge is internal, not imported: a communist arguing that the revolution had produced a class, which is precisely what it existed to abolish.',
+    ],
+    source: 'Milovan Djilas, The New Class: An Analysis of the Communist System (Praeger, 1957); trial and imprisonment per contemporaneous reporting, TIME, 1957.',
+  },
+  {
+    id: 'mech-plots',
+    num: 'IV',
+    title: 'THREE PERCENT',
+    standfirst: 'The most productive land in the Soviet Union was the part the plan did not run.',
+    body: [
+      'Household plots occupied roughly 3 percent of Soviet sown farmland. They produced more than a quarter of gross agricultural output. Official Soviet data for 1966 credit them with 64 percent of potatoes, 43 percent of vegetables, about 40 percent of meat and milk, and 66 percent of eggs.',
+      'One caveat keeps the comparison honest: that 3 percent counts sown land only. Private livestock grazed communal pasture and ate feed grown on the collective, and the plots absorbed enormous family labor on high-value crops.',
+      'So the gap does not measure a tenfold difference in soil productivity. It measures what happens to effort when the person doing the work keeps the result, which is the argument socialists make about capitalist workplaces, running in the other direction.',
+    ],
+    figure: { big: '3% → 25%', small: 'OF SOWN LAND → OF GROSS OUTPUT' },
+    source: 'Gregory Grossman, "The Second Economy of the USSR," Problems of Communism 26:5, 1977; De Pauw, Slavic Review, 1969; Library of Congress, Soviet Union: A Country Study, 1991.',
+  },
+]
+
+// ─── Case file: Burkina Faso, 1983–87 ───────────────────────────────────
+// The counter-exhibit. Every figure here is the documented one, not the
+// popular one; where the record is thinner than the meme, the card says so.
+
+export interface CaseEntry { year: string; text: string }
+
+export const SANKARA_LOG: CaseEntry[] = [
+  { year: '4 AUG 1983', text: 'A coup by fellow officers, among them Blaise Compaoré, installs Captain Thomas Sankara, aged 33, as president of Upper Volta.' },
+  { year: '25 NOV 1984', text: 'The "vaccination commando" begins. In fifteen days more than a million children are vaccinated against measles, meningitis and yellow fever; national coverage rises from roughly 17 percent to about 77 percent. WHO’s own journal later presents it as a model.' },
+  { year: '4 AUG 1984', text: 'Upper Volta is renamed Burkina Faso, "land of upright people," fusing Mooré and Dioula into a name that belongs to no single ethnic group.' },
+  { year: '1984–86', text: 'Mass literacy and tree-planting campaigns; ten million trees claimed planted in fifteen months. Women enter the cabinet in unprecedented numbers, five full ministers by 1986. Campaigns against forced marriage and female genital cutting are waged in public, though not in statute: the criminal ban came in 1996, nine years after his death.' },
+  { year: '19 FEB 1987', text: 'Sankara declares his assets to the anti-corruption commission: a monthly salary of 138,736 CFA francs, about $450; a villa still owed on; a 1978 car; four bicycles; three guitars; a broken refrigerator. Gift cars and cash sent by other governments are recorded as handed to the state.' },
+  { year: '29 JUL 1987', text: 'At the OAU summit in Addis Ababa he tells the assembled heads of state that the debt cannot be paid, and asks them to refuse it together. He is nearly alone in the room.' },
+  { year: '15 OCT 1987', text: 'Sankara is assassinated in Ouagadougou with twelve associates. Compaoré takes power and holds it for 27 years, until a popular uprising forces him out on 31 October 2014.' },
+  { year: '6 APR 2022', text: 'A military tribunal in Ouagadougou convicts Compaoré in absentia of complicity in the murder and sentences him to life imprisonment.' },
+]
+
 // ─── Belief cards (finale) ──────────────────────────────────────────────
 
 export interface Belief { id: string; text: string }
@@ -669,6 +781,7 @@ export const COLOPHON: SourceGroup[] = [
       'C. G. Jung · portrait, ETH-Bibliothek Zürich, Bildarchiv (Portr_14163). Public domain mark, via Wikimedia Commons.',
       'Karl Marx · photograph by John Jabez Edwin Mayall, 1875. Public domain, via Wikimedia Commons.',
       'Adam Smith · posthumous engraved portrait. Public domain, via Wikimedia Commons.',
+      'Thomas Sankara · photograph dated 6 September 1984. Central Intelligence Agency, public domain (work of the US federal government), via Wikimedia Commons.',
       'Zeus of Otricoli · photograph by Marie-Lan Nguyen (Jastrow). Public domain dedication, via Wikimedia Commons.',
       'Bust of Plato after Silanion, Capitoline Museums · photograph © Marie-Lan Nguyen, CC BY 2.5, via Wikimedia Commons.',
       'Buzz Aldrin on the Moon · NASA photograph AS11-40-5903 (Neil Armstrong), 1969. Public domain.',

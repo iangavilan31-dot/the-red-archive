@@ -1,110 +1,96 @@
-/* ── Clippings (open the reading panel) ────────────────────────── */
+/* ── Clippings: a headline stack, not a card wall ───────────────
+   Every file is a poster-scale headline. No paper boxes; the type IS
+   the artifact. Click still opens the reading panel. */
 .clip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(1.2rem, 2.5vw, 2.4rem);
-  align-items: flex-start;
+  display: grid;
+  justify-items: start;
+  gap: clamp(1.8rem, 5vh, 3.6rem);
   padding: var(--sect) var(--gutter) calc(var(--sect) * 0.8);
-  max-width: 1500px;
+  max-width: 1560px;
   margin-inline: auto;
 }
 
 .clip {
   position: relative;
-  flex: 1 1 260px;
-  max-width: 420px;
   text-align: left;
-  padding: 1.5rem 1.4rem 1.3rem;
-  transition: transform var(--dur) var(--ease-quart), box-shadow var(--dur) var(--ease-quart);
+  max-width: 64rem;
+  transition: transform var(--dur) var(--ease-quart);
 }
 
-/* varied, art-directed irregularity — never a uniform grid */
-.clip:nth-child(5n + 1) { rotate: -1.4deg; }
-.clip:nth-child(5n + 2) { rotate: 0.9deg; margin-top: 2.2rem; }
-.clip:nth-child(5n + 3) { rotate: -0.5deg; margin-top: 0.8rem; }
-.clip:nth-child(5n + 4) { rotate: 1.6deg; margin-top: 3rem; }
-.clip:nth-child(5n)     { rotate: -2.1deg; margin-top: 1.4rem; }
-.clip:nth-child(3n + 1) { mask-image: url('/textures/torn-a.png'); }
-.clip:nth-child(3n + 2) { mask-image: url('/textures/torn-b.png'); }
-.clip:nth-child(3n)     { mask-image: url('/textures/torn-d.png'); }
-.clip { mask-size: 100% 100%; -webkit-mask-size: 100% 100%; }
-
-/* the first clipping of each row is the lead artifact, not a peer card */
-.clip:first-child {
-  flex: 1 1 min(540px, 100%);
-  max-width: 640px;
-  padding: 1.9rem 1.8rem 1.5rem;
-}
-
-.clip:first-child .clip-title { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.3rem); }
-
-/* aged unevenly, and two files were shoved into the drawer overlapping
-   (brightness only: sepia would shift the red ink stamps toward olive) */
-.clip:nth-child(3n + 2) { filter: brightness(0.96); }
-.clip:nth-child(4n + 3) { filter: brightness(1.035); }
-.clip:nth-child(4) { margin-left: -2.4rem; z-index: 1; }
-.clip:nth-child(6) { margin-left: -1.6rem; margin-top: 3.6rem; }
+/* staggered like posters slid across a table, never a table of rows */
+.clip:nth-child(5n + 1) { rotate: -0.5deg; }
+.clip:nth-child(5n + 2) { margin-left: clamp(0rem, 8vw, 8rem); rotate: 0.6deg; }
+.clip:nth-child(5n + 3) { margin-left: clamp(0rem, 16vw, 16rem); rotate: -0.4deg; }
+.clip:nth-child(5n + 4) { margin-left: clamp(0rem, 4vw, 4rem); rotate: 0.4deg; }
+.clip:nth-child(5n)     { margin-left: clamp(0rem, 11vw, 11rem); rotate: -0.6deg; }
 
 .clip:hover,
 .clip:focus-visible {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-paper-lift);
+  transform: translateX(10px);
 }
 
 /* masks and clip-paths swallow outlines, so masked interactives carry an inset ring */
-.clip:focus-visible,
 .ev-card:focus-visible,
-.sorter-bin:focus-visible,
-.dossier-tab:focus-visible {
+.sorter-bin:focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 3px var(--blood-hot);
 }
 
 .clip-kicker {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
   font-family: var(--f-mono);
   font-size: var(--label);
-  letter-spacing: 0.12em;
-  color: var(--blood);
-  margin-bottom: 0.55rem;
+  letter-spacing: 0.14em;
+  color: var(--blood-lit);
+  margin-bottom: 0.5rem;
 }
 
 .clip-title {
   display: block;
   font-family: var(--f-display);
-  font-size: clamp(1.15rem, 1rem + 1vw, 1.7rem);
-  line-height: 0.95;
-  letter-spacing: -0.015em;
-  color: var(--ink);
+  font-size: clamp(2rem, 1.3rem + 3.6vw, 4.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--paper);
   margin-bottom: 0.6rem;
   text-wrap: balance;
+  transition: color 0.25s;
 }
+
+/* the lead file of each drawer runs at hero scale */
+.clip:first-child .clip-title { font-size: clamp(2.6rem, 1.6rem + 5.2vw, 6.6rem); }
+
+/* the ink turns red under the hand — same develop-to-red as the photographs */
+.clip:hover .clip-title,
+.clip:focus-visible .clip-title { color: var(--blood-hot); }
 
 .clip-teaser {
   display: block;
   font-family: var(--f-serif);
   font-style: italic;
-  font-size: var(--small);
-  line-height: 1.45;
-  color: var(--ink-soft);
-  margin-bottom: 0.9rem;
+  font-size: clamp(1rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--dirty);
+  max-width: 52ch;
+  margin-bottom: 0.7rem;
 }
 
-.clip-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem;
-}
+.clip-foot { display: flex; align-items: center; gap: 0.8rem; }
 
 .clip-open {
   font-family: var(--f-mono);
   font-size: var(--label);
   letter-spacing: 0.1em;
-  color: var(--ink);
+  color: var(--dirty);
   border-bottom: 2px solid var(--blood-hot);
   padding-bottom: 0.15em;
+  opacity: 0.75;
+  transition: opacity 0.25s, color 0.25s;
 }
+
+.clip:hover .clip-open, .clip:focus-visible .clip-open { opacity: 1; color: var(--paper); }
 
 .clip .stamp { font-size: 0.62rem; padding: 0.22em 0.5em; }
 
@@ -303,116 +289,374 @@
 
 .thread-note em { color: var(--paper); font-style: italic; }
 
-/* ── Dossier (ideology comparison) ─────────────────────────────── */
-.dossier {
-  max-width: 1200px;
+/* ── Chapter III wings ─────────────────────────────────────────────
+   No folders, no panels: you walk the rooms. Wing marks are the
+   gallery signage between them. */
+.wing-mark {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  max-width: 1500px;
+  margin: calc(var(--sect) * 0.9) auto calc(var(--sect) * 0.35);
+  padding: 0 var(--gutter);
+  font-family: var(--f-mono);
+  font-size: var(--label);
+  letter-spacing: 0.28em;
+  color: var(--blood-lit);
+}
+
+.wm-rule { flex: 1; height: 1px; background: rgb(217 210 197 / 0.22); }
+
+/* ── Wing A: the ledger wall ───────────────────────────────────── */
+.ledger {
+  max-width: 1500px;
   margin: 0 auto;
   padding: 0 var(--gutter);
   scroll-margin-top: 5rem;
 }
 
-.dossier-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  padding-left: 1rem;
+.ledger-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 15%) 1fr 1fr;
+  gap: clamp(1.6rem, 4vw, 4rem);
+  padding: clamp(2rem, 5vh, 3.6rem) 0;
+  border-top: 1px solid rgb(217 210 197 / 0.16);
 }
 
-.dossier-tab {
+.ledger-row:last-child { border-bottom: 1px solid rgb(217 210 197 / 0.16); }
+
+.lr-layer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
   font-family: var(--f-mono);
   font-size: var(--label);
-  letter-spacing: 0.1em;
-  padding: 0.65rem 1.1rem 0.85rem;
-  background: var(--paper-shadow);
-  color: var(--ink);
-  translate: 0 6px;
-  transition: translate 0.25s var(--ease-quart), background 0.25s;
-  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  letter-spacing: 0.18em;
+  color: var(--dirty-dim);
 }
 
-.dossier-tab:hover { translate: 0 2px; }
-
-.dossier-tab[aria-selected='true'] {
-  background:
-    url('/textures/paper.png') repeat,
-    var(--paper);
-  background-blend-mode: multiply;
-  translate: 0 0;
-  font-weight: 500;
-  color: var(--blood);
-}
-
-.dossier-sheet {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 2px 1fr;
-  gap: 0 clamp(1rem, 3vw, 2.6rem);
-  background:
-    url('/textures/paper.png') repeat,
-    var(--paper);
-  background-blend-mode: multiply;
-  color: var(--ink);
-  box-shadow: var(--shadow-paper);
-  padding: clamp(1.4rem, 3.5vw, 2.8rem);
-}
-
-.dossier-spine {
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--blood) 0 10px,
-    transparent 10px 18px
-  );
-}
-
-.dossier-name {
+.lr-num {
   font-family: var(--f-display);
-  font-size: var(--display-md);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 0.8;
   letter-spacing: -0.02em;
-  line-height: 1;
-  margin-bottom: 1.1rem;
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(217 210 197 / 0.4);
 }
 
-.dossier-col[data-side='communism'] .dossier-name { color: var(--blood); }
-.dossier-col[data-side='capitalism'] .dossier-name { color: var(--ink); }
+.lr-name {
+  font-family: var(--f-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
 
-/* definitions read as a typed record, not slide-deck bullets */
-.dossier-content p {
+.lr-side[data-side='communism'] .lr-name { color: var(--blood-hot); }
+.lr-side[data-side='capitalism'] .lr-name { color: var(--paper); }
+
+.lr-line {
   position: relative;
   font-family: var(--f-serif);
-  font-size: 1.03rem;
-  line-height: 1.58;
-  color: var(--ink);
-  padding-left: 1.15rem;
-  margin-bottom: 0.85rem;
+  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--dirty);
+  padding-left: 1.3rem;
+  margin-bottom: 0.9rem;
   max-width: 46ch;
 }
 
-.dossier-content p::before {
+.lr-line::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.72em;
-  width: 0.6rem;
+  top: 0.75em;
+  width: 0.7rem;
   height: 2px;
   background: var(--blood);
 }
 
-.dossier-col[data-side='capitalism'] .dossier-content p::before { background: var(--ink); }
+.lr-side[data-side='capitalism'] .lr-line::before { background: rgb(217 210 197 / 0.5); }
 
-.dossier-content.is-swapping p { opacity: 0; transform: translateY(8px); }
-
-.dossier-content p {
-  transition: opacity 0.3s var(--ease-quart), transform 0.3s var(--ease-quart);
-}
-
-.dossier-note {
-  margin-top: 1.2rem;
-  text-align: center;
+.ledger-note {
+  max-width: 1500px;
+  margin: 1.6rem auto 0;
+  padding: 0 var(--gutter);
   font-family: var(--f-serif);
   font-style: italic;
   color: var(--dirty);
   font-size: var(--small);
 }
+
+/* ── Wing B: the mechanism room ────────────────────────────────── */
+.mech-intro {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(280px, 46ch);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+
+.mech-intro-h {
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 1.4rem + 4.2vw, 5.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+
+.mech-intro p {
+  font-family: var(--f-serif);
+  font-size: clamp(1.05rem, 1rem + 0.45vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--dirty);
+}
+
+.mech-intro em { color: var(--blood-hot); font-style: italic; }
+
+.mechs {
+  max-width: 1500px;
+  margin: calc(var(--sect) * 0.5) auto 0;
+  padding: 0 var(--gutter);
+  display: grid;
+  gap: clamp(2.5rem, 7vh, 5rem);
+}
+
+.mech {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(5rem, 8%) minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 3rem);
+  padding-top: clamp(1.6rem, 4vh, 2.6rem);
+  border-top: 3px solid var(--blood-deep);
+}
+
+/* the numeral holds column one; everything else stays in the text column */
+.mech-num {
+  grid-column: 1;
+  grid-row: 1 / span 5;
+  font-family: var(--f-display);
+  font-size: clamp(2.6rem, 6vw, 5.6rem);
+  line-height: 0.8;
+  color: var(--blood-hot);
+  letter-spacing: -0.03em;
+}
+
+.mech > :not(.mech-num) { grid-column: 2; }
+
+.mech-title {
+  font-family: var(--f-display);
+  font-size: clamp(1.7rem, 1.2rem + 2.4vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  margin-bottom: 0.7rem;
+}
+
+.mech-stand {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1rem + 0.9vw, 1.7rem);
+  line-height: 1.4;
+  color: var(--blood-hot);
+  max-width: 42ch;
+  margin-bottom: 1.4rem;
+}
+
+.mech-body p {
+  font-family: var(--f-serif);
+  font-size: clamp(1rem, 0.96rem + 0.35vw, 1.18rem);
+  line-height: 1.65;
+  color: var(--dirty);
+  max-width: 62ch;
+  margin-bottom: 1rem;
+}
+
+.mech-body em { color: var(--paper); font-style: italic; }
+
+/* the number that carries the argument, set as the exhibit label it is */
+.mech-figure {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  align-content: start;
+  margin: 1.6rem 0 1.2rem;
+  padding: 1.2rem 0;
+  border-block: 1px solid rgb(217 210 197 / 0.18);
+}
+
+/* wide: the figure moves into its own rail beside the argument */
+@media (min-width: 1100px) {
+  .mech { grid-template-columns: minmax(5rem, 8%) minmax(0, 1.5fr) minmax(0, 1fr); }
+
+  .mech-figure {
+    grid-column: 3;
+    grid-row: 2 / span 3;
+    margin: 0;
+    padding: 0 0 0 clamp(1.5rem, 3vw, 3rem);
+    border-block: 0;
+    border-left: 1px solid rgb(217 210 197 / 0.18);
+  }
+
+  .mf-big { font-size: clamp(2.4rem, 3.4vw, 4.4rem); }
+}
+
+.mf-big {
+  font-family: var(--f-display);
+  font-size: clamp(2.6rem, 1.6rem + 5.4vw, 7rem);
+  line-height: 0.85;
+  letter-spacing: -0.035em;
+  color: var(--paper);
+}
+
+.mf-small {
+  font-family: var(--f-mono);
+  font-size: var(--label);
+  letter-spacing: 0.18em;
+  color: var(--blood-lit);
+}
+
+.mech-src {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+  color: var(--dirty-dim);
+  max-width: 70ch;
+}
+
+/* ── Wing C: the Sankara case file ─────────────────────────────── */
+.case {
+  position: relative;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  scroll-margin-top: 6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.case-head { grid-column: 1; }
+
+.case-kicker {
+  font-family: var(--f-mono);
+  font-size: var(--label);
+  letter-spacing: 0.18em;
+  color: var(--blood-lit);
+  margin-bottom: 1rem;
+}
+
+.case-title {
+  font-family: var(--f-display);
+  font-size: clamp(2.8rem, 1.6rem + 6.4vw, 8rem);
+  line-height: 0.85;
+  letter-spacing: -0.035em;
+  color: var(--paper);
+  margin-bottom: 1.1rem;
+}
+
+.case-stand {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1rem + 0.9vw, 1.7rem);
+  line-height: 1.4;
+  color: var(--dirty);
+  max-width: 40ch;
+}
+
+.case-figure {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: relative;
+}
+
+/* a halftone plate: the 1984 source is a low-resolution scan, printed as a screen
+   rather than upscaled into noise */
+.case-figure img { width: 100%; }
+
+.case-figure figcaption {
+  margin-top: 0.9rem;
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  color: var(--dirty-dim);
+}
+
+.case-quote {
+  grid-column: 1;
+  margin-top: clamp(1.6rem, 4vh, 2.8rem);
+  border-left: 3px solid var(--blood-hot);
+  padding-left: clamp(1rem, 2vw, 1.8rem);
+  max-width: 46ch;
+}
+
+.case-quote p {
+  font-family: var(--f-serif);
+  font-size: clamp(1.2rem, 1rem + 1.1vw, 1.9rem);
+  line-height: 1.35;
+  color: var(--paper);
+}
+
+.case-quote cite {
+  display: block;
+  margin-top: 0.8rem;
+  font-family: var(--f-mono);
+  font-style: normal;
+  font-size: var(--label);
+  letter-spacing: 0.1em;
+  color: var(--blood-lit);
+}
+
+/* the log: a filed chronology, one entry per line, dates in the margin */
+.case-log {
+  grid-column: 1 / -1;
+  list-style: none;
+  padding: 0;
+  margin-top: clamp(2rem, 6vh, 4rem);
+  border-top: 1px solid rgb(217 210 197 / 0.16);
+}
+
+.case-entry {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 11%) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: 1.15rem 0;
+  border-bottom: 1px solid rgb(217 210 197 / 0.12);
+}
+
+.ce-year {
+  font-family: var(--f-mono);
+  font-size: var(--label);
+  letter-spacing: 0.12em;
+  color: var(--blood-lit);
+  padding-top: 0.35em;
+  white-space: nowrap;
+}
+
+.ce-text {
+  font-family: var(--f-serif);
+  font-size: clamp(1rem, 0.96rem + 0.35vw, 1.18rem);
+  line-height: 1.6;
+  color: var(--dirty);
+  max-width: 74ch;
+}
+
+.case-close {
+  grid-column: 1 / -1;
+  margin-top: clamp(1.6rem, 4vh, 2.6rem);
+  font-family: var(--f-serif);
+  font-size: clamp(1.05rem, 1rem + 0.5vw, 1.35rem);
+  line-height: 1.6;
+  color: var(--dirty);
+  max-width: 62ch;
+}
+
+.case-close em { color: var(--blood-hot); font-style: italic; }
 
 /* ── Evidence board ────────────────────────────────────────────── */
 .board {

@@ -121,14 +121,18 @@ const browser = await chromium.launch({ headless: false })
   const pinned = await page.evaluate(() => document.querySelector('.ev-card')?.getAttribute('aria-pressed') === 'true')
   check('evidence card pins via keyboard (aria-pressed)', pinned)
 
-  // dossier arrow-key tabs
-  await page.evaluate(() => document.querySelector('.dossier')?.scrollIntoView({ block: 'center' }))
+  // the system wing is walked, not clicked: every layer must be in the DOM at once
+  await page.evaluate(() => document.querySelector('#ledger')?.scrollIntoView({ block: 'center' }))
   await sleep(500)
-  await page.locator('.dossier-tab').first().focus()
-  await page.keyboard.press('ArrowRight')
-  await sleep(400)
-  const tabMoved = await page.evaluate(() => document.activeElement?.textContent === 'THE PROMISE' && document.activeElement?.getAttribute('aria-selected') === 'true')
-  check('dossier tabs support arrow keys', tabMoved)
+  const wing = await page.evaluate(() => ({
+    rows: document.querySelectorAll('.ledger-row').length,
+    mechs: document.querySelectorAll('.mech').length,
+    log: document.querySelectorAll('.case-entry').length,
+    headings: document.querySelectorAll('.ledger-row .lr-name').length,
+  }))
+  check('ledger wall renders every layer without interaction', wing.rows === 5, `${wing.rows} rows`)
+  check('mechanism room renders every exhibit', wing.mechs === 4, `${wing.mechs} exhibits`)
+  check('case log renders its chronology', wing.log >= 8, `${wing.log} entries`)
 
   // sorter bins keyboard
   await page.evaluate(() => document.querySelector('.sorter')?.scrollIntoView({ block: 'center' }))
@@ -184,7 +188,9 @@ const browser = await chromium.launch({ headless: false })
       ['.fact-src', 'fact source'],
       ['.bin-hint', 'bin hint'],
       ['.colophon-group li', 'colophon item'],
-      ['.dossier-content p', 'dossier text'],
+      ['.lr-line', 'ledger line'],
+      ['.mech-body p', 'mechanism body'],
+      ['.ce-text', 'case log entry'],
       ['.ev-src', 'evidence source'],
       ['.thread-note', 'thread note'],
     ]

@@ -8,17 +8,14 @@ export function initClips(openPanel: (id: string, opener?: HTMLElement) => void)
     const docs = DOCS.filter((d) => d.group === group)
     for (const doc of docs) {
       const btn = document.createElement('button')
-      btn.className = 'clip paper'
+      btn.className = 'clip'
       btn.type = 'button'
       btn.setAttribute('aria-haspopup', 'dialog')
       btn.innerHTML = `
-        <span class="clip-kicker">${doc.kicker}</span>
+        <span class="clip-kicker">${doc.kicker} ${tagStamp(doc.tag)}</span>
         <span class="clip-title">${doc.title}</span>
         <span class="clip-teaser">${doc.teaser}</span>
-        <span class="clip-foot">
-          <span class="clip-open">OPEN FILE</span>
-          ${tagStamp(doc.tag)}
-        </span>`
+        <span class="clip-foot"><span class="clip-open">OPEN FILE</span></span>`
       btn.addEventListener('click', () => openPanel(doc.id, btn))
       row.appendChild(btn)
     }
