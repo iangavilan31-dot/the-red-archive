@@ -18,7 +18,7 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="masthead">
-    <p class="masthead-brand"><span class="masthead-seal" aria-hidden="true"></span>R.A. · RECORDS OF ACQUIRED BELIEF</p>
+    <p class="masthead-brand"><span class="masthead-seal" aria-hidden="true"></span>R.A.<span class="brand-long"> · RECORDS OF ACQUIRED BELIEF</span></p>
     <nav class="masthead-nav" aria-label="Chapters">
       <a href="#ch-self" data-nav="ch-self">I</a>
       <a href="#ch-myth" data-nav="ch-myth">II</a>
@@ -140,10 +140,10 @@
             <span class="jung-photo"><img class="jung-portrait" src="/portraits/jung.webp" alt="Carl Gustav Jung, portrait, ETH Zürich library archive" width="1304" height="1400" loading="lazy" /></span>
             <p class="jung-label">C. G. JUNG · ZÜRICH<br />OPENED FILE: THE UNSEEN HALF</p>
             <p class="thread-note">Zürich, 1934–39: Jung spends five years of seminars
-              reading Nietzsche's <em>Zarathustra</em>. One file feeds the next.</p>
+              reading Nietzsche’s <em>Zarathustra</em>. One file feeds the next.</p>
           </div>
           <svg class="thread thread-self" viewBox="0 0 1000 600" aria-hidden="true" preserveAspectRatio="none">
-            <path class="thread-path" d="M60,20 C240,140 420,60 590,180 C760,300 700,470 860,540" />
+            <path class="thread-path" d="M-40,-50 C240,140 420,60 590,180 C760,300 700,470 1060,650" />
           </svg>
         </div>
 
@@ -168,7 +168,7 @@
 
       <div class="ch-body ch-body-myth">
         <figure class="cave scene" data-scene="cave" aria-labelledby="cave-cap">
-          <svg class="cave-svg" viewBox="0 0 900 460" role="img" aria-label="Diagram of Plato's cave: prisoners face a wall; behind them puppets are carried past a fire, casting the shadows the prisoners take for reality; outside, unseen, the sun.">
+          <svg class="cave-svg" viewBox="0 0 900 460" role="img" aria-label="Diagram of Plato’s cave: prisoners face a wall; behind them puppets are carried past a fire, casting the shadows the prisoners take for reality; outside, unseen, the sun.">
             <!-- cavern outline, broken top-right where the exit is -->
             <path class="cave-line" d="M30,64 Q220,26 470,38 Q640,44 742,30" />
             <path class="cave-line" d="M30,64 L30,430 L870,430 L870,300" />
@@ -276,7 +276,7 @@
               <div class="dossier-content" role="tabpanel" id="dossier-panel-capitalism" aria-live="polite"></div>
             </div>
           </div>
-          <p class="dossier-note">A system's promise and its practice are different documents. File both.</p>
+          <p class="dossier-note">A system’s promise and its practice are different documents. File both.</p>
         </div>
 
         <div class="clip-row" data-clip-group="system"></div>
@@ -291,7 +291,7 @@
           <span class="rumor-ghost" aria-hidden="true">1835</span>
           <h2 class="ch-h2" id="t-rumor" aria-label="The Rumor"><span aria-hidden="true">THE<br />RUMOR</span></h2>
           <figure class="rumor-litho paper" data-lift>
-            <img src="/clippings/moon_hoax.webp" alt="Lithograph of winged lunar creatures from the New York Sun's 1835 Great Moon Hoax series" width="800" height="569" loading="lazy" />
+            <img src="/clippings/moon_hoax.webp" alt="Lithograph of winged lunar creatures from the New York Sun’s 1835 Great Moon Hoax series" width="800" height="569" loading="lazy" />
             <figcaption class="rumor-litho-cap">NEW YORK SUN, AUGUST 1835: “LIFE ON THE MOON.”
               Circulation reportedly soared. None of it was true.</figcaption>
           </figure>
@@ -314,20 +314,26 @@
           </figure>
           <div class="board-head">
             <h3 class="board-title" id="board-title">EVIDENCE BOARD · CASE 04-A</h3>
-            <p class="board-claim-label">CLAIM UNDER EXAMINATION</p>
-            <p class="board-claim">“The Apollo Moon landings were staged.”</p>
-            <div class="board-meter" role="img" aria-label="Claim standing meter">
-              <span class="bm-label bm-refuted">REFUTED</span>
-              <div class="bm-track"><div class="bm-needle" id="bm-needle"></div></div>
-              <span class="bm-label bm-supported">SUPPORTED</span>
+            <div class="bh-claim">
+              <p class="board-claim-label">CLAIM UNDER EXAMINATION</p>
+              <p class="board-claim">“The Apollo Moon landings were staged.”</p>
+              <p class="board-verdict" id="board-verdict" aria-live="polite">Pin evidence to weigh the claim.</p>
             </div>
-            <p class="board-verdict" id="board-verdict" aria-live="polite">Pin evidence to test the claim.</p>
-            <p class="board-legend">WEIGHTS: VERIFIED −3 · CONTRADICTION / MISSING −2 · UNSUPPORTED +0.
-              The archive found no verifiable evidence supporting this claim to pin. That absence is itself a finding.</p>
+            <div class="bh-instrument">
+              <div class="board-meter" role="img" aria-label="Claim standing meter">
+                <span class="bm-label bm-refuted">REFUTED</span>
+                <div class="bm-track"><div class="bm-needle" id="bm-needle"></div></div>
+                <span class="bm-label bm-supported">SUPPORTED</span>
+              </div>
+              <p class="bm-note">No verifiable support exists to pin. That absence is part of the finding.</p>
+              <p class="board-legend"><span class="bl-key">SCORING KEY</span><span class="bl-item">VERIFIED, REFUTING −3</span><span class="bl-item">CONTRADICTION −2</span><span class="bl-item">MISSING −2</span><span class="bl-item">INTERPRETATION 0</span><span class="bl-item">UNSUPPORTED 0</span></p>
+            </div>
+            <p class="board-note"><span class="bn-label">ARCHIVIST’S NOTE:</span> the weights are the archive’s own judgment, filed as such.
+              Apply the same method to MKUltra, one file down, and note which way it would swing.</p>
           </div>
           <div class="board-grid" id="board-grid"></div>
           <div class="board-tools">
-            <button class="lamp-toggle" id="lamp-toggle" aria-pressed="false">UV LAMP — INSPECT THE BOARD</button>
+            <button class="lamp-toggle" id="lamp-toggle" aria-pressed="false">UV LAMP · INSPECT THE BOARD</button>
             <p class="board-hint">Pin each piece of evidence. Watch what the claim can actually hold.</p>
           </div>
           <div class="board-lamp-layer" id="lamp-layer" aria-hidden="true">
@@ -346,15 +352,13 @@
       <header class="ch-head scene" data-scene="question-head">
         <div class="scatter" aria-hidden="true">
           <img class="scatter-frag frag-a" src="/portraits/nietzsche.webp" alt="" loading="lazy" width="300" height="400" />
-          <img class="scatter-frag frag-b" src="/portraits/jung.webp" alt="" loading="lazy" width="300" height="322" />
           <img class="scatter-frag frag-c" src="/portraits/marx.webp" alt="" loading="lazy" width="300" height="425" />
           <img class="scatter-frag frag-d" src="/clippings/bootprint.webp" alt="" loading="lazy" width="300" height="302" />
           <div class="scatter-frag frag-paper fp-a"></div>
-          <div class="scatter-frag frag-paper fp-b"></div>
         </div>
         <p class="ch-file"><span class="stamp stamp-red" aria-hidden="true">FILE 05</span><span class="ch-cat">SUBJECT: YOU</span></p>
         <h2 class="ch-h2 question-h2" id="t-question" aria-label="The Question"><span aria-hidden="true">THE<br />QUESTION</span></h2>
-        <p class="question-deck">The archive ends. Its method doesn't.<br />
+        <p class="question-deck">The archive ends. Its method doesn’t.<br />
           Here are beliefs people carry. Sort them the way the archive would:
           not <em>true or false</em>, but <em>examined or inherited</em>.</p>
       </header>
@@ -363,7 +367,7 @@
         <div class="sorter" id="sorter" aria-label="Belief sorting exercise">
           <div class="sorter-side">
             <div class="sorter-deck" id="sorter-deck" aria-live="polite"></div>
-            <p class="sorter-hint">DRAG TO A DRAWER · CLICK A DRAWER · OR PRESS 1 / 2 / 3</p>
+            <p class="sorter-hint">DRAG, CLICK A DRAWER, OR PRESS 1 / 2 / 3</p>
           </div>
           <div class="sorter-bins" id="sorter-bins"></div>
           <p class="sorter-status" id="sorter-status" aria-live="polite"></p>
@@ -371,7 +375,8 @@
         </div>
         <div class="closing scene" data-scene="closing">
           <p class="closing-line">The archive does not tell you what to believe.<br />
-            It asks whether you know <em>why</em> you believe it.</p>
+            It asks whether you know<br />
+            <em>why</em> you believe it.</p>
           <p class="closing-mark" aria-hidden="true">R.A.</p>
         </div>
       </div>

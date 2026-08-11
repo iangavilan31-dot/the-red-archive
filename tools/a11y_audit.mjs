@@ -65,7 +65,10 @@ const browser = await chromium.launch({ headless: false })
       const r = el.getBoundingClientRect()
       return {
         tag: el.tagName, cls: String(el.className).slice(0, 30), text: (el.textContent || '').trim().slice(0, 24),
-        outline: st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) > 0,
+        // masked elements swallow outlines, so they signal focus with an inset ring instead
+        outline:
+          (st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) > 0) ||
+          st.boxShadow.includes('inset'),
         visible: r.width > 0 && r.height > 0,
       }
     })

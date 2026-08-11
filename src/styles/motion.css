@@ -70,6 +70,15 @@
     animation: none !important;
   }
 
+  /* --p-driven exit fades and shifts must rest at the COMPOSED state, and
+     transform:none does not clear the separate translate property */
+  .opening-stack { opacity: 1; }
+  .opening-portrait { opacity: 0.9; translate: none; }
+  .opening-title { translate: none; }
+  .opening-cta { opacity: 1; }
+  .opening-redline { opacity: 1; }
+  .cta-arrow { animation: none !important; }
+
   .scatter-frag {
     opacity: 0.5;
     transform: translate(-50%, -50%)

@@ -19,13 +19,18 @@ initDossier()
 initBoard()
 initSorter()
 
-// colophon
+// colophon: every entry carries an accession code, like everything else in the archive
 const cols = document.getElementById('colophon-cols')!
 cols.innerHTML = COLOPHON.map(
   (g) => `
   <div class="colophon-group">
     <h3>${g.heading}</h3>
-    <ul>${g.items.map((i) => `<li>${i}</li>`).join('')}</ul>
+    <ul>${g.items
+      .map(
+        (i, n) =>
+          `<li><span class="col-code" aria-hidden="true">SRC ${g.heading[0]}-${String(n + 1).padStart(2, '0')}</span>${i.replace(/Wikimedia Commons/g, 'Wikimedia Commons')}</li>`
+      )
+      .join('')}</ul>
   </div>`
 ).join('')
 

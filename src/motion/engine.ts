@@ -7,6 +7,12 @@
 export const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const finePointer = window.matchMedia('(pointer: fine)').matches
 
+/** flipped when the user enables reduced motion mid-session; loops check it */
+let motionKilled = false
+
+/** loop restarters, so flipping reduced-motion back off re-arms the engine without a reload */
+const restarts: Array<() => void> = []
+
 // ── Reveals ──────────────────────────────────────────────────────
 export function initReveals(): void {
   const auto = document.querySelectorAll(
@@ -82,8 +88,9 @@ export function initParallax(): void {
   }))
 
   if (reducedMotion) {
-    // scenes rest at their final composition
-    scenes.forEach((s) => s.el.style.setProperty('--p', '1'))
+    // scenes rest at their final composition; the opening's final state is its
+    // COMPOSED state (p:1 there is the scrolled-past exit fade, which would blank it)
+    scenes.forEach((s) => s.el.style.setProperty('--p', s.el.dataset.scene === 'opening' ? '0' : '1'))
     return
   }
 
@@ -104,7 +111,15 @@ export function initParallax(): void {
   const caveSteps = document.querySelectorAll<HTMLElement>('.cave-step')
 
   let ticking = true
+  let framePending = false
+  const schedule = () => {
+    if (framePending) return
+    framePending = true
+    requestAnimationFrame(frame)
+  }
   const frame = () => {
+    framePending = false
+    if (motionKilled) return
     const vh = window.innerHeight
     for (const d of depthEls) {
       if (!d.visible) continue
@@ -129,13 +144,14 @@ export function initParallax(): void {
         })
       }
     }
-    if (ticking) requestAnimationFrame(frame)
+    if (ticking) schedule()
   }
-  requestAnimationFrame(frame)
+  schedule()
+  restarts.push(schedule)
 
   document.addEventListener('visibilitychange', () => {
     ticking = document.visibilityState === 'visible'
-    if (ticking) requestAnimationFrame(frame)
+    if (ticking) schedule()
   })
 }
 
@@ -149,6 +165,7 @@ export function initLift(): void {
   let my = -9999
   let dirty = false
   let running = true
+  let tickPending = false
   window.addEventListener('pointermove', (e) => {
     mx = e.clientX
     my = e.clientY
@@ -156,7 +173,14 @@ export function initLift(): void {
   }, { passive: true })
   window.addEventListener('scroll', () => { dirty = true }, { passive: true })
 
+  const scheduleTick = () => {
+    if (tickPending) return
+    tickPending = true
+    requestAnimationFrame(tick)
+  }
   const tick = () => {
+    tickPending = false
+    if (motionKilled) return
     if (dirty) {
       dirty = false
       for (const el of els) {
@@ -173,12 +197,13 @@ export function initLift(): void {
         el.style.setProperty('--ly', `${((dy / (dist || 1)) * k).toFixed(2)}px`)
       }
     }
-    if (running) requestAnimationFrame(tick)
+    if (running) scheduleTick()
   }
-  requestAnimationFrame(tick)
+  scheduleTick()
+  restarts.push(scheduleTick)
   document.addEventListener('visibilitychange', () => {
     running = document.visibilityState === 'visible'
-    if (running) requestAnimationFrame(tick)
+    if (running) scheduleTick()
   })
 }
 
@@ -222,7 +247,7 @@ export function initMasthead(): void {
     },
     { rootMargin: '-30% 0px -55% 0px' }
   )
-  document.querySelectorAll('.chapter').forEach((c) => io.observe(c))
+  document.querySelectorAll('.chapter, #index, #opening, #colophon').forEach((c) => io.observe(c))
 
   // solid bar once content scrolls beneath it — no muddy see-through collisions
   const masthead = document.querySelector('.masthead')
@@ -232,6 +257,25 @@ export function initMasthead(): void {
     onScroll()
   }
 
-  // if the user flips the motion preference mid-session, restart into the right mode
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload())
+  // if the user flips the motion preference mid-session, settle or re-arm in place
+  // (no reload either way: board pins and sorter progress must survive an OS toggle)
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
+    if (e.matches) {
+      motionKilled = true
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'))
+      document.querySelectorAll<HTMLElement>('[data-scene]').forEach((el) =>
+        el.style.setProperty('--p', el.dataset.scene === 'opening' ? '0' : '1')
+      )
+      document.querySelectorAll<HTMLElement>('[data-depth]').forEach((el) => el.style.setProperty('--py', '0px'))
+      document.querySelectorAll<HTMLElement>('[data-lift]').forEach((el) => {
+        el.style.setProperty('--lx', '0px')
+        el.style.setProperty('--ly', '0px')
+      })
+    } else if (motionKilled) {
+      // preference returned to no-preference: restart the loops that were killed
+      // (only possible when the page loaded with motion allowed, so loops exist)
+      motionKilled = false
+      restarts.forEach((r) => r())
+    }
+  })
 }

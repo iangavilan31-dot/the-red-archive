@@ -38,6 +38,11 @@ export function initSorter(): void {
 
   const renderDeck = () => {
     deck.innerHTML = ''
+    const filedCount = BELIEFS.length - queue.length
+    const tally = document.createElement('p')
+    tally.className = 'deck-tally'
+    tally.textContent = `FILED ${String(filedCount).padStart(2, '0')} OF ${BELIEFS.length}`
+    deck.appendChild(tally)
     const top = queue.slice(0, 3)
     top.forEach((belief, i) => {
       const card = document.createElement('div')
@@ -54,7 +59,7 @@ export function initSorter(): void {
         card.setAttribute('aria-hidden', 'true')
       }
       card.innerHTML = `
-        <span class="belief-kicker">BELIEF ${String(BELIEFS.indexOf(belief) + 1).padStart(2, '0')} / ${BELIEFS.length}${i === 0 ? ' · FILE IT' : ''}</span>
+        <span class="belief-kicker">${i === 0 ? 'NOW FILING · ' : ''}BELIEF ${String(BELIEFS.indexOf(belief) + 1).padStart(2, '0')}</span>
         <span class="belief-text">${belief.text}</span>`
       deck.appendChild(card)
     })
@@ -72,11 +77,14 @@ export function initSorter(): void {
   const updateBins = () => {
     for (const bin of BINS) {
       const el = binEls.get(bin.id)!
-      el.querySelector('[data-count]')!.textContent = String(filed[bin.id].length)
+      const countEl = el.querySelector('[data-count]')!
+      countEl.textContent = String(filed[bin.id].length)
+      // red ink means the drawer holds something; empty drawers stay quiet
+      countEl.classList.toggle('has-items', filed[bin.id].length > 0)
       const slips = el.querySelector('[data-slips]')!
       slips.innerHTML = filed[bin.id]
         .map((b, i) => {
-          const short = b.text.length > 26 ? b.text.slice(0, 24).trimEnd() + '…' : b.text
+          const short = b.text.length > 26 ? b.text.slice(0, 25).replace(/\s+\S*$/, '') + '…' : b.text
           return `<span class="bin-slip" style="--slip-rot:${((i * 47) % 7) - 3}deg">${short}</span>`
         })
         .join('')
@@ -132,5 +140,14 @@ export function initSorter(): void {
   }
 
   resetBtn.addEventListener('click', reset)
+
+  // instruction copy matches the input surface
+  const hintEl = document.querySelector('.sorter-hint')
+  if (hintEl && window.matchMedia('(pointer: coarse), (max-width: 760px)').matches) {
+    hintEl.textContent = 'TAP A DRAWER TO FILE THE CARD'
+  } else if (hintEl) {
+    hintEl.textContent = 'DRAG, CLICK A DRAWER, OR PRESS 1 / 2 / 3'
+  }
+
   reset()
 }

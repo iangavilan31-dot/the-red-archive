@@ -106,6 +106,8 @@ async function captureViewport(browser, name, vp) {
       await page.locator('.ev-card').nth(i).click()
       await sleep(300)
     }
+    // frame the card wall itself, clear of the masthead (instant: smooth scroll races the shot)
+    await page.evaluate(() => document.querySelector('.board-grid')?.scrollIntoView({ block: 'center', behavior: 'instant' }))
     await sleep(600)
     await page.screenshot({ path: join(dir, 'i4-board-pinned.png') })
     await page.locator('#lamp-toggle').click()
@@ -123,11 +125,12 @@ async function captureViewport(browser, name, vp) {
     await sleep(600)
     await page.screenshot({ path: join(dir, 'i6-sorter.png') })
 
-    // keyboard focus state on a clipping
-    await page.evaluate(() => document.querySelector('[data-clip-group="self"] .clip')?.scrollIntoView({ block: 'center' }))
+    // keyboard focus state on a clipping — real Tab press so :focus-visible applies
+    await page.evaluate(() => document.querySelector('[data-clip-group="self"] .clip')?.scrollIntoView({ block: 'center', behavior: 'instant' }))
     await sleep(500)
-    await page.locator('[data-clip-group="self"] .clip').nth(1).focus()
-    await sleep(300)
+    await page.locator('[data-clip-group="self"] .clip').nth(0).focus()
+    await page.keyboard.press('Tab')
+    await sleep(600)
     await page.screenshot({ path: join(dir, 'i7-focus.png') })
   }
 

@@ -28,7 +28,7 @@ export const DOCS: Doc[] = [
     teaser: 'One sentence, three owners: Pindar, Nietzsche, and every translator since.',
     tag: 'documented',
     quote: {
-      text: '“What saith thy conscience? — Thou shalt become what thou art.”',
+      text: '“What saith thy conscience? — ‘Thou shalt become what thou art.’”',
       cite: 'NIETZSCHE · THE GAY SCIENCE §270, 1882 · TR. COMMON, 1910',
     },
     body: [
@@ -47,13 +47,13 @@ export const DOCS: Doc[] = [
     kicker: 'CLIPPING 01-B · CONCEPT',
     title: 'THE SHADOW',
     teaser: 'The half of you that was filed away so the rest could be approved of.',
-    tag: 'documented',
+    tag: 'interpretation',
     quote: {
       text: '“People will do anything, no matter how absurd, in order to avoid facing their own souls.”',
       cite: 'C. G. JUNG · PSYCHOLOGY AND ALCHEMY · CW 12 §126 · TR. HULL',
     },
     body: [
-      'Jung used <em>shadow</em> for everything a person refuses to be: impulses, weaknesses, and talents that didn\'t fit the family, the school, the congregation. Nothing filed there disappears. It votes from the basement.',
+      'Jung used <em>shadow</em> for everything a person refuses to be: impulses, weaknesses, and talents that didn’t fit the family, the school, the congregation. Nothing filed there disappears. It votes from the basement.',
       'His claim was practical, not mystical. What you will not look at, you will meet outside: in the people you inexplicably hate, in the causes you join too fast.',
       'His harder version, from the alchemy studies: <em>"One does not become enlightened by imagining figures of light, but by making the darkness conscious."</em> A line so quotable it is routinely miscited to the wrong volume; the archive files it where it lives, CW 13, §335.',
       'This is why the archive starts with the self. Before asking who wrote your beliefs, ask which parts of you were edited out to make room for them.',
@@ -70,9 +70,9 @@ export const DOCS: Doc[] = [
     kicker: 'CLIPPING 01-C · CONCEPT',
     title: 'THE PERSONA',
     teaser: 'The face you were issued for public use.',
-    tag: 'documented',
+    tag: 'interpretation',
     quote: {
-      text: '“The persona is that which in reality one is not, but which oneself as well as others think one is.”',
+      text: '“One could say, with a little exaggeration, that the persona is that which in reality one is not, but which oneself as well as others think one is.”',
       cite: 'C. G. JUNG · CW 9i §221 · TR. HULL',
     },
     body: [
@@ -87,7 +87,7 @@ export const DOCS: Doc[] = [
     id: 'self-misquote',
     group: 'self',
     kicker: 'CASE 01-D · ATTRIBUTION',
-    title: 'THE QUOTE JUNG NEVER WROTE',
+    title: 'THE QUOTE JUNG NEVER WROTE',
     teaser: '“Until you make the unconscious conscious, it will direct your life and you will call it fate.”',
     tag: 'misattributed',
     quote: {
@@ -95,9 +95,9 @@ export const DOCS: Doc[] = [
       cite: 'THE GENUINE LINE · C. G. JUNG · AION, CW 9ii §126 · TR. HULL',
     },
     body: [
-      'The poster version, <em>until you make the unconscious conscious, it will direct your life and you will call it fate</em>, appears nowhere in Jung\'s works. It is a modern paraphrase, polished by repetition.',
+      'The poster version, <em>until you make the unconscious conscious, it will direct your life and you will call it fate</em>, appears nowhere in Jung’s works. It is a modern paraphrase, polished by repetition.',
       'The genuine sentence, from <em>Aion</em> (1951), is quieter and stranger. The paraphrase turned an observation into a self-help command.',
-      'This card is the archive\'s method in miniature: the more perfectly a quote fits on a poster, the more it deserves a source check. File it next to everything else you were sure about.',
+      'This card is the archive’s method in miniature: the more perfectly a quote fits on a poster, the more it deserves a source check. File it next to everything else you were sure about.',
     ],
     sources: [
       'C. G. Jung, Aion: Researches into the Phenomenology of the Self, Collected Works vol. 9ii, par. 126, trans. R. F. C. Hull (excerpt).',
@@ -109,7 +109,7 @@ export const DOCS: Doc[] = [
     group: 'self',
     kicker: 'ARTIFACT 01-E · OBJECT',
     title: 'THE OTHER RED BOOK',
-    teaser: 'For 16 years, the century\'s most famous psychologist kept a secret red folio.',
+    teaser: 'For 16 years, the century’s most famous psychologist kept a secret red folio.',
     tag: 'documented',
     body: [
       'From about 1914 to 1930, Jung recorded and painted his own confrontation with the unconscious in a red leather folio he called <em>Liber Novus</em>: the Red Book. He showed it to almost no one.',
@@ -126,7 +126,7 @@ export const DOCS: Doc[] = [
     group: 'self',
     kicker: 'CLIPPING 01-F · WARNING',
     title: 'THE ABYSS CLAUSE',
-    teaser: 'Nietzsche\'s warning label for everyone who fights ideas for a living.',
+    teaser: 'Nietzsche’s warning label for everyone who fights ideas for a living.',
     tag: 'documented',
     quote: {
       text: '“He who fights with monsters should be careful lest he thereby become a monster. And if thou gaze long into an abyss, the abyss will also gaze into thee.”',
@@ -150,7 +150,7 @@ export const DOCS: Doc[] = [
     teaser: 'The first story about forbidden knowledge, and its price.',
     tag: 'documented',
     body: [
-      'In Hesiod\'s telling (c. 700 BC), Prometheus steals fire from Zeus in a hollow fennel stalk and hands it to humanity. The punishment is engineered to be eternal: chained to a rock, an eagle eating his liver, the liver growing back each night.',
+      'In Hesiod’s telling (c. 700 BC), Prometheus steals fire from Zeus in a hollow fennel stalk and hands it to humanity. The punishment is engineered to be eternal: chained to a rock, an eagle eating his liver, the liver growing back each night.',
       'In <em>Prometheus Bound</em> (attributed to Aeschylus) the thief becomes a hero: the rebel who chose human progress over divine order and paid for it.',
       'Every argument about dangerous knowledge since (the apple, the forbidden book, the leaked file) runs on rails this story laid down first.',
     ],
@@ -171,9 +171,9 @@ export const DOCS: Doc[] = [
       cite: 'PLATO · REPUBLIC VII, 515c · TR. JOWETT',
     },
     body: [
-      'Plato\'s prisoners have watched shadows their whole lives, so shadows are their reality. The one who escapes is blinded twice: first by the light, then, on returning, by the laughter of everyone still chained.',
+      'Plato’s prisoners have watched shadows their whole lives, so shadows are their reality. The one who escapes is blinded twice: first by the light, then, on returning, by the laughter of everyone still chained.',
       'Socrates adds the detail people forget: the prisoners would kill the one who came back to free them.',
-      'The cave is not about ignorance. It is about the comfort of a shared picture, and the social price of doubting it. It is the oldest entry in this archive\'s catalog, and the most current.',
+      'The cave is not about ignorance. It is about the comfort of a shared picture, and the social price of doubting it. It is the oldest entry in this archive’s catalog, and the most current.',
     ],
     sources: [
       'Plato, Republic, Book VII, 514a–520a (Stephanus pagination); the return and its danger at 516e–517a.',
@@ -194,7 +194,7 @@ export const DOCS: Doc[] = [
     ],
     sources: [
       'C. G. Jung, "Archetypes of the Collective Unconscious," Collected Works vol. 9i (1934/1954).',
-      'Joseph Campbell, The Hero with a Thousand Faces, 1949 (the term "monomyth" borrowed from Joyce\'s Finnegans Wake).',
+      'Joseph Campbell, The Hero with a Thousand Faces, 1949 (the term "monomyth" borrowed from Joyce’s Finnegans Wake).',
     ],
   },
   {
@@ -205,12 +205,13 @@ export const DOCS: Doc[] = [
     teaser: 'The seasons were never an astronomy error.',
     tag: 'interpretation',
     body: [
-      'Read as science, myth loses every time: thunder is not a grudge, winter is not a mother\'s grief. But myths were not built to predict weather. They were built to make terror survivable: to give loss a shape, and a community one story to stand inside.',
+      'Read as science, myth loses every time: thunder is not a grudge, winter is not a mother’s grief. But myths were not built to predict weather. They were built to make terror survivable: to give loss a shape, and a community one story to stand inside.',
       'That is why myth belongs in an archive about belief. It is the original technology for turning chaos into meaning, and it still runs: in national origin stories, in brand legends, in the hero arcs people write about their own lives.',
       'The question the archive asks is not <em>did it happen?</em> It is: <em>what work is this story doing, and for whom?</em>',
     ],
     sources: [
-      'Framing follows standard scholarship on myth as meaning-making rather than proto-science (e.g., the Homeric Hymn to Demeter as the frame for the seasons story).',
+      'Mircea Eliade, Myth and Reality (1963), on myth as lived meaning rather than proto-science.',
+      'Homeric Hymn to Demeter (7th–6th c. BC) as the frame for the seasons story.',
       'This card is labeled interpretation: it is a reading, not a measurement.',
     ],
   },
@@ -222,7 +223,7 @@ export const DOCS: Doc[] = [
     teaser: 'The faces in this file are copies of copies — which is the point.',
     tag: 'documented',
     body: [
-      'The thundering head is the <em>Zeus of Otricoli</em>: a colossal Roman marble copy, dug up in 1775, after a lost Greek original of the 4th century BC. Attribution debated.',
+      'The thundering head is the <em>Zeus of Otricoli</em>: a colossal Roman marble copy, unearthed in the papal excavations begun in 1775, after a lost Greek original of the 4th century BC. Attribution debated.',
       'The bearded man is Plato: a Roman copy of a bronze portrait by Silanion, made around 370 BC for the Academy. Every "Plato" you have ever seen descends from it.',
       'No one alive has seen either original. The images survived the way beliefs do: by being copied, with drift, by people who trusted the previous copy.',
     ],
@@ -245,12 +246,12 @@ export const DOCS: Doc[] = [
       cite: 'MARX & ENGELS · MANIFESTO, 1848 · TR. MOORE, 1888',
     },
     body: [
-      'The Manifesto\'s opening thesis compresses all of history into one engine: groups with property and groups without, permanently at war. It is the most quoted sentence Marx ever signed.',
+      'The Manifesto’s opening thesis compresses all of history into one engine: groups with property and groups without, permanently at war. It is among the most quoted sentences Marx ever signed.',
       'The archive notes what the posters omit: in the authorized 1888 edition, Engels footnoted the very first noun (<em>that is, all written history</em>), quietly narrowing the claim after anthropology complicated it. Even manifestos get errata.',
-      'Marx\'s deeper work, <em>Capital</em> (1867), traded the trumpet for an autopsy: value, labor, and what he called the commodity\'s "fetish," his name for the way prices hide the human arrangements behind them.',
+      'Marx’s deeper work, <em>Capital</em> (1867), traded the trumpet for an autopsy: value, labor, and what he called the commodity’s "fetish," his name for the way prices hide the human arrangements behind them.',
     ],
     sources: [
-      'Marx & Engels, Manifesto of the Communist Party, 21 Feb 1848; English trans. Samuel Moore with Engels, 1888 (public domain), incl. Engels\'s 1888 footnote.',
+      'Marx & Engels, Manifesto of the Communist Party, 21 Feb 1848; English trans. Samuel Moore with Engels, 1888 (public domain), incl. Engels’s 1888 footnote.',
       'Karl Marx, Das Kapital vol. I, Hamburg, 1867.',
     ],
   },
@@ -258,7 +259,7 @@ export const DOCS: Doc[] = [
     id: 'sys-smith',
     group: 'system',
     kicker: 'CLIPPING 03-B · TEXT',
-    title: 'THE BUTCHER\'S BARGAIN',
+    title: 'THE BUTCHER’S BARGAIN',
     teaser: 'The most misused sentence in economics belongs to a moral philosopher.',
     tag: 'documented',
     quote: {
@@ -266,7 +267,7 @@ export const DOCS: Doc[] = [
       cite: 'ADAM SMITH · WEALTH OF NATIONS I.x, 1776',
     },
     body: [
-      'Smith\'s butcher-and-baker line, the one about self-interest rather than benevolence putting dinner on the table, is quoted as a blank check for markets. The same book contains the sentence above: Smith assumed merchants would collude against the public the moment they could.',
+      'Smith’s butcher-and-baker line, the one about self-interest rather than benevolence putting dinner on the table, is quoted as a blank check for markets. The same book contains the sentence above: Smith assumed merchants would collude against the public the moment they could.',
       'He was a professor of moral philosophy first; <em>The Theory of Moral Sentiments</em> (1759) opens with sympathy, not profit. The slogan version of Smith is a cutout; the archive files the whole man.',
     ],
     sources: [
@@ -282,10 +283,10 @@ export const DOCS: Doc[] = [
     teaser: 'Neither system ever ran as written. The archive keeps both ledgers.',
     tag: 'documented',
     body: [
-      'Communism in practice: the USSR (formally founded 30 Dec 1922, dissolved 26 Dec 1991), Mao\'s China, and their satellites built one-party states with planned economies: rapid industrialization and mass literacy on one page; engineered famines, purges, shortages, and censorship on the next. No state ever reached the stateless, classless end-point the theory promised.',
+      'Communism in practice: the USSR (formally founded 30 Dec 1922, dissolved 26 Dec 1991), Mao’s China, and their satellites built one-party states with planned economies: rapid industrialization and mass literacy on one page; man-made famines, purges, shortages, and censorship on the next (how deliberate the famines were is still argued by historians). No state ever reached the stateless, classless end-point the theory promised.',
       'Capitalism in practice: two centuries of unprecedented wealth and longevity gains. The same ledger holds child labor, colonial extraction, crashes (1929, 2008), and inequalities wide enough to strain the democracies hosting it. In December 1978, Communist China itself adopted market reforms under Deng Xiaoping; the hybrid now underwrites much of the world economy.',
 
-      'The archive\'s rule: judge each system by its full file (promise, practice, and the gap), not by its poster or its enemy\'s poster.',
+      'The archive’s rule: judge each system by its full file (promise, practice, and the gap), not by its poster or its enemy’s poster.',
     ],
     sources: [
       'Treaty on the Creation of the USSR, 30 Dec 1922; dissolution 26 Dec 1991.',
@@ -301,8 +302,8 @@ export const DOCS: Doc[] = [
     teaser: 'Seven devices, catalogued in 1937. Still in daily use on every side.',
     tag: 'documented',
     body: [
-      'In 1937 the Institute for Propaganda Analysis, a group of American educators, published a field guide to persuasion\'s moving parts: <em>name-calling, glittering generalities, transfer, testimonial, plain folks, card stacking, band wagon</em>.',
-      'Every ideology in this file used the full kit. Workers\' paradise and land of opportunity are both glittering generalities; enemy-of-the-people and un-American are both name-calling; every leader photographed in a factory or a diner is playing plain folks.',
+      'In 1937 the Institute for Propaganda Analysis, a group of American educators, published a field guide to persuasion’s moving parts: <em>name-calling, glittering generalities, transfer, testimonial, plain folks, card stacking, band wagon</em>.',
+      'Every ideology in this file used the full kit. Workers’ paradise and land of opportunity are both glittering generalities; enemy-of-the-people and un-American are both name-calling; every leader photographed in a factory or a diner is playing plain folks.',
       'The devices are not proof a message is false. They are proof the message was <em>engineered</em>, which is exactly when the archive asks to see the evidence separately.',
     ],
     sources: [
@@ -333,7 +334,7 @@ export const DOCS: Doc[] = [
     group: 'rumor',
     kicker: 'CLIPPING 04-A · CASE',
     title: 'THE MAN‑BATS OF 1835',
-    teaser: 'The first mass-media misinformation event sold unicorns on the Moon.',
+    teaser: 'The penny press’s first great mass hoax sold unicorns on the Moon.',
     tag: 'documented',
     body: [
       'On 25 August 1835 the New York Sun began a six-part series: the astronomer Sir John Herschel, it said, had discovered life on the Moon: bipedal beavers, unicorns, and winged humanoids the paper named <em>Vespertilio-homo</em>. The articles cited a scientific journal that had, conveniently, ceased publication.',
@@ -341,8 +342,8 @@ export const DOCS: Doc[] = [
       'Every mechanism this file studies is already present in 1835: an unreachable authority, an uncheckable source, a delighted audience, and a publisher with no incentive to stop.',
     ],
     sources: [
-      'New York Sun, 25–31 Aug 1835 (public domain); the Sun\'s hoax-allegations column, 16 Sept 1835.',
-      'Locke\'s authorship admission, New World, 1840; Museum of Hoaxes case file; Britannica, "Great Moon Hoax."',
+      'New York Sun, 25–31 Aug 1835 (public domain); the Sun’s hoax-allegations column, 16 Sept 1835.',
+      'Locke’s authorship admission, New World, 1840; Museum of Hoaxes case file; Britannica, "Great Moon Hoax."',
     ],
   },
   {
@@ -371,9 +372,9 @@ export const DOCS: Doc[] = [
     teaser: '126,000 stories, ten years of Twitter, one result: falsehood wins the race.',
     tag: 'documented',
     body: [
-      'The largest study of its kind (Science, 2018) traced ~126,000 verified true and false stories shared by ~3 million people. Falsehood diffused "significantly farther, faster, deeper, and more broadly than the truth in all categories."',
+      'The largest study of its kind (Science, 2018) traced ~126,000 verified true and false stories shared by ~3 million people. Falsehood diffused "significantly farther, faster, deeper, and more broadly than the truth in all categories of information."',
       'False stories were about 70% more likely to be retweeted. True stories rarely reached more than 1,000 people; the top 1% of false ones routinely reached 1,000 to 100,000.',
-      'The researchers\' most uncomfortable finding: removing bots barely changed the result. Humans, not machines, preferred the false stories: they were simply more novel, and novelty is what we share.',
+      'The researchers’ most uncomfortable finding: removing bots barely changed the result. Humans, not machines, preferred the false stories: they were simply more novel, and novelty is what we share.',
     ],
     sources: [
       'Vosoughi, Roy & Aral, "The spread of true and false news online," Science 359(6380), 9 Mar 2018, pp. 1146–1151.',
@@ -384,15 +385,15 @@ export const DOCS: Doc[] = [
     group: 'rumor',
     kicker: 'CLIPPING 04-D · COUNTERWEIGHT',
     title: 'SOMETIMES THE FILES ARE REAL',
-    teaser: 'MKUltra was a "crazy conspiracy theory," until the misfiled boxes surfaced.',
+    teaser: 'MKUltra was dismissed as paranoia, until the misfiled boxes surfaced.',
     tag: 'documented',
     body: [
-      'In 1953 the CIA began MKUltra: covert experiments in mind control and interrogation, including dosing unwitting people with LSD. In January 1973 the director ordered the files destroyed. The program surfaced anyway: through the 1975 Church Committee, and ~20,000 pages that survived by being misfiled with financial records, pried loose by a 1977 FOIA request.',
+      'In 1953 the CIA began MKUltra: covert experiments in mind control and interrogation, including dosing unwitting people with LSD. In January 1973 the director ordered the files destroyed. The program surfaced anyway: through the 1975 Church Committee, and ~20,000 documents that survived by being misfiled with financial records, pried loose by a 1977 FOIA request.',
       'In 1962 the Joint Chiefs proposed Operation Northwoods: staged attacks, to be blamed on Cuba, as pretext for invasion. The civilian leadership refused. The memo was declassified in 1997: signed, dated, real.',
-      'This card is why the archive never says <em>conspiracies aren\'t real</em>. Some are. They were proven by the boring things: documents, hearings, testimony under oath. The same standard dissolves the fake ones. The method is loyal to no side.',
+      'This card is why the archive never says <em>conspiracies aren’t real</em>. Some are. They were proven by the boring things: documents, hearings, testimony under oath. The same standard dissolves the fake ones. The method is loyal to no side.',
     ],
     sources: [
-      'Senate hearing, "Project MKULTRA, the CIA\'s Program of Research in Behavioral Modification," 3 Aug 1977; Church Committee reports, 1975–76.',
+      'Senate hearing, "Project MKULTRA, the CIA’s Program of Research in Behavioral Modification," 3 Aug 1977; Church Committee reports, 1975–76.',
       'Joint Chiefs of Staff memo, "Justification for US Military Intervention in Cuba," 13 Mar 1962; declassified 18 Nov 1997 (National Security Archive).',
     ],
   },
@@ -405,12 +406,30 @@ export const DOCS: Doc[] = [
     tag: 'misattributed',
     body: [
       'A popular claim says the CIA invented the term "conspiracy theory" in 1967 to smear critics of the Warren Report. The 1967 dispatch exists, but the phrase does not start there.',
-      'The Oxford English Dictionary\'s earliest citation is an 1863 letter printed in the New York Times, using the phrase as a plain descriptive label in a political argument, some eighty years before the CIA existed. Forensic siblings like "suicide theory" followed within a decade.',
-      'A story about weaponized language, spread without checking the language\'s actual history. The archive files this one with quiet satisfaction.',
+      'The Oxford English Dictionary’s earliest citation is an 1863 letter printed in the New York Times, using the phrase as a plain descriptive label in a political argument, some eighty years before the CIA existed.',
+      'A story about weaponized language, spread without checking the language’s actual history. The archive files this one with quiet satisfaction.',
     ],
     sources: [
       'Oxford English Dictionary, s.v. "conspiracy theory" (earliest citation 1863, New York Times).',
       'CIA dispatch 1035-960 (1967): real document, wrong origin story.',
+    ],
+  },
+  {
+    id: 'rumor-confession',
+    group: 'rumor',
+    kicker: 'CASE 04-F · OPEN QUESTION',
+    title: 'DID THE SUN EVER CONFESS?',
+    teaser: 'The one file in this drawer that history has not closed.',
+    tag: 'disputed',
+    body: [
+      'On 16 September 1835 the Sun addressed the hoax accusations in print, declining to confirm or deny the series and deferring to the verdict of the British press. Some histories read the column as a wink to the audience; others as plain stonewalling. The paper never printed a formal retraction.',
+      'Locke admitted authorship in 1840. But what the Sun’s editors knew while the series ran, and how deliberately the paper played its readers, is still argued by historians of the penny press.',
+      'This card is stamped DISPUTED because the record itself is: the primary sources exist, and careful readers still disagree about what they mean.',
+    ],
+    sources: [
+      'New York Sun, 16 Sept 1835 (response to the hoax allegations).',
+      'Richard Adams Locke, authorship admission, New World, 1840.',
+      'Museum of Hoaxes, "The Great Moon Hoax" case file (on the contested reading).',
     ],
   },
 ]
@@ -449,7 +468,7 @@ export const EVIDENCE: Evidence[] = [
   {
     id: 'ev-rocks',
     kind: 'verified',
-    title: '382 KG OF MOON, LOANED OUT',
+    title: '382 KG OF MOON, OPEN TO INSPECTION',
     body: '2,200 samples from six sites, studied by 500+ scientists in 15+ countries over five decades, including labs with every incentive to find fraud. None did.',
     weight: -3,
     source: 'NASA JSC Astromaterials Curation records.',
@@ -458,7 +477,7 @@ export const EVIDENCE: Evidence[] = [
     id: 'ev-rivals',
     kind: 'verified',
     title: 'THE RIVAL WAS LISTENING',
-    body: 'Jodrell Bank in the UK tracked the Eagle lander\'s descent while also tracking Luna 15, the Soviet probe racing it. The USSR, mid-race and with every reason to cry fraud, monitored the missions and never disputed the landings.',
+    body: 'Jodrell Bank in the UK tracked the Eagle lander’s descent while also tracking Luna 15, the Soviet probe racing it. The USSR, mid-race and with every reason to cry fraud, monitored the missions and never disputed the landings.',
     weight: -3,
     source: 'Jodrell Bank Observatory records, July 1969.',
   },
@@ -466,7 +485,7 @@ export const EVIDENCE: Evidence[] = [
     id: 'ev-photos',
     kind: 'verified',
     title: 'PHOTOGRAPHED FROM ORBIT, TWICE',
-    body: 'NASA\'s Lunar Reconnaissance Orbiter imaged all six landing sites (2011 passes resolved descent stages and astronaut tracks). India\'s Chandrayaan-2, a different nation\'s hardware, independently imaged the Apollo 11 and 12 sites in 2021.',
+    body: 'NASA’s Lunar Reconnaissance Orbiter imaged all six landing sites (2011 passes resolved descent stages and astronaut tracks). India’s Chandrayaan-2, a different nation’s hardware, independently imaged the Apollo 11 and 12 sites in 2021.',
     weight: -3,
     source: 'NASA/LROC image releases, Sept 2011; ISRO Chandrayaan-2.',
   },
@@ -474,7 +493,7 @@ export const EVIDENCE: Evidence[] = [
     id: 'ev-flag',
     kind: 'unsupported',
     title: '“THE FLAG WAVES”',
-    body: 'The flag moves only while astronauts handle the pole, and in vacuum there is no air to damp the motion, so it keeps swinging longer than on Earth. A horizontal top rod holds it "unfurled." The claim assumes wind; the footage shows inertia.',
+    body: 'The observation is real; the inference is not. In vacuum there is no air to damp a disturbed flag, so it keeps swinging, and a horizontal top rod holds it "unfurled." Nothing in the motion requires wind, so nothing in it supports a studio.',
     weight: 0,
     source: 'Standard physics explanation; Britannica hoax explainer.',
   },
@@ -482,7 +501,7 @@ export const EVIDENCE: Evidence[] = [
     id: 'ev-stars',
     kind: 'unsupported',
     title: '“NO STARS IN THE PHOTOS”',
-    body: 'Surface photos were exposed for brilliant daylight: fast shutter, small aperture. Faint stars cannot register at those settings, on the Moon or in your own daytime photos. The claim mistakes camera settings for set design.',
+    body: 'Surface photos were exposed for brilliant daylight: fast shutter, small aperture. Faint stars cannot register at those settings, on the Moon or in your own daytime photos. An empty sky is what correct exposure looks like; it points to nothing.',
     weight: 0,
     source: 'Standard photographic explanation; NASA outreach.',
   },
@@ -498,7 +517,7 @@ export const EVIDENCE: Evidence[] = [
     id: 'ev-geology',
     kind: 'contradiction',
     title: 'THE ROCKS CONTRADICT THE SET',
-    body: 'Lunar samples carry cosmic-ray exposure ages of millions of years and formed without water: properties no 1960s lab could fabricate at scale, and every independent lab finds the same ones. The claim requires props that outperform the science of their era.',
+    body: 'Lunar samples carry cosmic-ray exposure ages of millions of years and are drier than any terrestrial rock: properties no 1960s lab could fabricate at scale, and every independent lab finds the same ones. The claim requires props that outperform the science of their era.',
     weight: -2,
     source: 'Lunar sample analyses, published worldwide since 1969.',
   },
@@ -506,7 +525,7 @@ export const EVIDENCE: Evidence[] = [
     id: 'ev-why',
     kind: 'interpretation',
     title: 'WHY THIS ONE SURVIVES',
-    body: 'The hoax belief spread in the 1970s, downstream of Vietnam and Watergate, real deceptions that made "they lied about this too" feel cheap to believe. Proportionality bias helps: an achievement that big attracts suspicion that big. This explains the belief\'s appeal. It says nothing about the Moon.',
+    body: 'The hoax belief spread in the 1970s, downstream of Vietnam and Watergate, real deceptions that made "they lied about this too" feel cheap to believe. Proportionality bias helps: an achievement that big attracts suspicion that big. This explains the belief’s appeal. It says nothing about the Moon.',
     weight: 0,
     source: 'Douglas et al. 2017; Leman & Cinnirella 2007 (interpretive frame).',
   },
@@ -538,7 +557,7 @@ export const DOSSIER: DossierRow[] = [
     id: 'promise',
     label: 'THE PROMISE',
     communism: [
-      'The end of exploitation: no owner class living from another class\'s labor.',
+      'The end of exploitation: no owner class living from another class’s labor.',
       'Security as a birthright: work, housing, education held in common.',
       'History with a destination: class conflict resolved, the state withering away.',
     ],
@@ -552,14 +571,15 @@ export const DOSSIER: DossierRow[] = [
     id: 'practice',
     label: 'IN PRACTICE',
     communism: [
-      'USSR (1922–1991), Mao\'s China, and satellites: one-party states with planned economies.',
-      'Delivered rapid industrialization and mass literacy, alongside engineered famines, purges, shortages, and censorship.',
+      'USSR (1922–1991), Mao’s China, and satellites: one-party states with planned economies.',
+      'Delivered rapid industrialization and mass literacy, alongside man-made famines, purges, shortages, and censorship.',
       'No state ever reached the stateless, classless end-point. The transitional state stayed.',
+      'Post-1978 China, one-party rule over market mechanics, is filed in both ledgers.',
     ],
     capitalism: [
       'Two centuries of unmatched wealth and longevity gains, unevenly shared.',
       'The same ledger: child labor eras, colonial extraction, crashes in 1929 and 2008, widening inequality.',
-      'Since 1978, Communist China runs market mechanics under party control: the century\'s strangest hybrid.',
+      'Since 1978, Communist China runs market mechanics under party control: the century’s strangest hybrid, filed in both ledgers.',
     ],
   },
   {
@@ -572,8 +592,8 @@ export const DOSSIER: DossierRow[] = [
     ],
     capitalism: [
       'Wealth concentrates; money buys politics, then buys the referee.',
-      'Marx\'s charge: workers produce the value, owners keep the surplus, and freedom of contract masks unequal power.',
-      'Costs are exported to whoever isn\'t at the table: the environment, the colony, the next generation.',
+      'Marx’s charge: workers produce the value, owners keep the surplus, and freedom of contract masks unequal power.',
+      'Costs are exported to whoever isn’t at the table: the environment, the colony, the next generation.',
     ],
   },
   {
@@ -581,13 +601,13 @@ export const DOSSIER: DossierRow[] = [
     label: 'THE VARIATIONS',
     communism: [
       'Marxism-Leninism, Trotskyism, Maoism: rival heirs, each claiming the true reading.',
-      'Market socialism (Yugoslavia\'s experiment), council communism, anarcho-communism: state-skeptical branches.',
+      'Market socialism (Yugoslavia’s experiment), council communism, anarcho-communism: state-skeptical branches.',
       'European democratic socialism shares ancestors but runs on ballots and mixed economies.',
     ],
     capitalism: [
       'Laissez-faire vs. welfare capitalism: the Nordic model taxes markets heavily to fund universal safety nets.',
       'State capitalism: governments as dominant shareholders (variously applied to Singapore, Gulf states, China — label contested).',
-      'Neoliberalism, ordoliberalism, stakeholder capitalism: ongoing arguments about the referee\'s job description.',
+      'Neoliberalism, ordoliberalism, stakeholder capitalism: ongoing arguments about the referee’s job description.',
     ],
   },
 ]

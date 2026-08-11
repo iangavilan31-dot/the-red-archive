@@ -34,7 +34,7 @@ export function initBoard(): void {
       <span class="ev-src">${ev.source}</span>
       <span class="ev-foot">
         <span class="ev-pin-label">PIN TO BOARD</span>
-        <span class="ev-weight">${ev.weight === 0 ? 'ADDS NOTHING' : `CLAIM ${ev.weight > 0 ? '+' : ''}${ev.weight}`}</span>
+        <span class="ev-weight">${ev.weight === 0 ? 'ADDS NOTHING' : `CLAIM STRENGTH ${ev.weight > 0 ? '+' : ''}${ev.weight}`}</span>
       </span>`
     card.addEventListener('click', () => toggle(ev.id))
     cards.set(ev.id, card)
@@ -77,7 +77,7 @@ export function initBoard(): void {
     needle.style.background = score < -6 ? 'var(--blood-hot)' : 'var(--gold)'
 
     if (pinnedCount === 0) {
-      verdict.textContent = 'Pin evidence to test the claim.'
+      verdict.textContent = 'Pin evidence to weigh the claim.'
     } else if (score === 0) {
       verdict.innerHTML =
         'Standing: <strong>+0</strong>. Everything pinned so far dissolves on inspection; the claim still holds nothing.'
@@ -113,12 +113,18 @@ export function initBoard(): void {
 
   // UV lamp
   const finePointer = window.matchMedia('(pointer: fine)').matches
+  const hint = board.querySelector('.board-hint')
   lampBtn.addEventListener('click', () => {
     const on = lampBtn.getAttribute('aria-pressed') !== 'true'
     lampBtn.setAttribute('aria-pressed', String(on))
     board.classList.toggle('is-lamp-on', on)
     board.classList.toggle('has-pointer', on && finePointer && !reducedMotion)
-    lampBtn.textContent = on ? 'UV LAMP ON — SWEEP THE BOARD' : 'UV LAMP — INSPECT THE BOARD'
+    lampBtn.textContent = on ? 'UV LAMP ON · SWEEP THE BOARD' : 'UV LAMP · INSPECT THE BOARD'
+    if (hint) {
+      hint.textContent = on
+        ? 'Sweep the lamp. The archive keeps its notes in invisible ink.'
+        : 'Pin each piece of evidence. Watch what the claim can actually hold.'
+    }
   })
   if (finePointer) {
     board.addEventListener('pointermove', (e) => {

@@ -2,7 +2,7 @@
 import { DOCS } from './data/content'
 import { tagStamp } from './panel'
 
-export function initClips(openPanel: (id: string) => void): void {
+export function initClips(openPanel: (id: string, opener?: HTMLElement) => void): void {
   document.querySelectorAll<HTMLElement>('[data-clip-group]').forEach((row) => {
     const group = row.dataset.clipGroup
     const docs = DOCS.filter((d) => d.group === group)
@@ -19,7 +19,7 @@ export function initClips(openPanel: (id: string) => void): void {
           <span class="clip-open">OPEN FILE</span>
           ${tagStamp(doc.tag)}
         </span>`
-      btn.addEventListener('click', () => openPanel(doc.id))
+      btn.addEventListener('click', () => openPanel(doc.id, btn))
       row.appendChild(btn)
     }
   })

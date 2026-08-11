@@ -42,7 +42,7 @@
   background: url('/textures/paper.png') repeat, var(--paper-dim);
   background-blend-mode: multiply;
   rotate: -7deg;
-  animation-delay: 0.5s;
+  animation-delay: 0.3s;
   transform: translate3d(calc(var(--p, 0) * -26vw), calc(var(--p, 0) * -14vh), 0) rotate(calc(var(--p, 0) * -14deg));
 }
 
@@ -52,17 +52,21 @@
   background: url('/textures/paper.png') repeat, var(--blood);
   background-blend-mode: multiply;
   rotate: 5deg;
-  animation-delay: 0.62s;
+  animation-delay: 0.4s;
   transform: translate3d(calc(var(--p, 0) * 24vw), calc(var(--p, 0) * 16vh), 0) rotate(calc(var(--p, 0) * 12deg));
 }
 
 .sheet-c {
   width: 26vmin; height: 34vmin;
   right: 30%; top: 8%;
-  background: url('/textures/paper.png') repeat, var(--paper-shadow);
-  background-blend-mode: multiply;
+  /* a torn print scrap with a recognizable face, not an abstract beige blob */
+  background:
+    url('/textures/paper.png') repeat,
+    url('/portraits/marx_halftone.webp') 50% 14% / 170% no-repeat,
+    var(--paper-shadow);
+  background-blend-mode: multiply, normal, normal;
   rotate: 12deg;
-  animation-delay: 0.74s;
+  animation-delay: 0.5s;
   transform: translate3d(calc(var(--p, 0) * 16vw), calc(var(--p, 0) * -20vh), 0) rotate(calc(var(--p, 0) * 22deg));
 }
 
@@ -76,7 +80,7 @@
   width: auto;
   opacity: calc(0.9 - max(var(--p, 0) - 0.78, 0) * 4);
   clip-path: inset(100% 0 0 0);
-  animation: portrait-reveal 1.1s var(--ease-quart) 0.7s forwards;
+  animation: portrait-reveal 1s var(--ease-quart) 0.45s forwards;
   translate: 0 calc(var(--p, 0) * -6svh);
 }
 
@@ -91,13 +95,16 @@
 }
 
 .opening-cat {
+  display: inline-block;
   font-family: var(--f-mono);
   font-size: var(--label);
   letter-spacing: 0.2em;
   color: var(--dirty);
+  background: rgb(16 13 10 / 0.82);
+  padding: 0.45em 0.8em;
   margin-bottom: 1rem;
   opacity: 0;
-  animation: rise-in 0.7s var(--ease-quart) 1s forwards;
+  animation: rise-in 0.7s var(--ease-quart) 0.65s forwards;
 }
 
 .opening-h1 {
@@ -116,20 +123,21 @@
   animation: rise-in 0.8s var(--ease-quart) forwards;
 }
 
-.opening-h1 span:nth-child(1) { animation-delay: 1.1s; }
-.opening-h1 span:nth-child(2) { animation-delay: 1.22s; }
-.opening-h1 span:nth-child(3) { animation-delay: 1.34s; }
+.opening-h1 span:nth-child(1) { animation-delay: 0.75s; }
+.opening-h1 span:nth-child(2) { animation-delay: 0.85s; }
+.opening-h1 span:nth-child(3) { animation-delay: 0.95s; }
 
 .opening-h1 .red { color: var(--blood-hot); }
 
+/* the thesis line deserves deck scale, not caption scale */
 .opening-sub {
   margin-top: 1.3rem;
   font-family: var(--f-serif);
   font-style: italic;
-  font-size: clamp(1.05rem, 1rem + 0.6vw, 1.5rem);
+  font-size: clamp(1.25rem, 1.05rem + 1.2vw, 2.1rem);
   color: var(--dirty);
   opacity: 0;
-  animation: rise-in 0.7s var(--ease-quart) 1.55s forwards;
+  animation: rise-in 0.7s var(--ease-quart) 1.12s forwards;
 }
 
 @keyframes rise-in {
@@ -153,8 +161,8 @@
   background: var(--blood);
   border: 1px solid rgb(10 8 6 / 0.5);
   padding: 0.95rem 1.5rem;
-  box-shadow: 4px 4px 0 rgb(10 8 6 / 0.55);
-  animation: rise-in 0.7s var(--ease-quart) 1.75s backwards;
+  box-shadow: inset 0 0 0 4px var(--blood), inset 0 0 0 5px rgb(236 225 203 / 0.4), 4px 4px 0 rgb(10 8 6 / 0.55);
+  animation: rise-in 0.7s var(--ease-quart) 1.25s backwards;
   opacity: calc(1 - var(--p, 0) * 3);
   transition: background 0.25s, transform 0.25s var(--ease-quart), box-shadow 0.25s var(--ease-quart);
 }
@@ -162,7 +170,7 @@
 .opening-cta:hover {
   background: var(--blood-hot);
   transform: translate(-1px, -2px);
-  box-shadow: 6px 7px 0 rgb(10 8 6 / 0.55);
+  box-shadow: inset 0 0 0 4px var(--blood-hot), inset 0 0 0 5px rgb(236 225 203 / 0.55), 6px 7px 0 rgb(10 8 6 / 0.55);
 }
 
 .cta-arrow { animation: arrow-nudge 1.6s ease-in-out 2.6s infinite; }
@@ -174,7 +182,7 @@
 
 /* ════ ARCHIVE INDEX ═════════════════════════════════════════════ */
 .index {
-  padding: var(--sect) 0 calc(var(--sect) * 1.1);
+  padding: calc(var(--sect) * 0.6) 0 calc(var(--sect) * 1.1);
   background: var(--ink-room);
 }
 
@@ -184,7 +192,9 @@
   letter-spacing: 0.2em;
   color: var(--dirty-dim);
   padding: 0 var(--gutter);
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.6rem;
+  max-width: 1680px;
+  margin-inline: auto;
 }
 
 .index-files {
@@ -195,10 +205,18 @@
   margin-inline: auto;
 }
 
+/* each row is filed slightly differently: numeral scale, offset, stamp drift */
+.index-files li:nth-child(1) .if-num { font-size: clamp(3.6rem, 9.5vw, 9rem); }
+.index-files li:nth-child(2) .if-num { translate: 0.55em 0.06em; }
+.index-files li:nth-child(3) .if-num { translate: 0.2em -0.05em; font-size: clamp(2.7rem, 7vw, 6.4rem); }
+.index-files li:nth-child(4) .if-num { translate: 0.75em 0.04em; rotate: -3deg; }
+.index-files li:nth-child(5) .if-num { translate: 0.35em 0; font-size: clamp(3.3rem, 8.8vw, 8.4rem); }
+
 .index-file::after {
   content: attr(data-stamp);
   position: absolute;
-  right: clamp(1rem, 21vw, 21rem);
+  z-index: 3;
+  right: clamp(1rem, 5vw, 7rem);
   top: 50%;
   translate: 0 -50%;
   rotate: 7deg;
@@ -212,10 +230,17 @@
   transition: color 0.35s, opacity 0.35s, rotate 0.35s var(--ease-quart);
 }
 
+.index-files li:nth-child(2) .index-file::after { top: 32%; rotate: -6deg; right: clamp(1rem, 9vw, 12rem); }
+.index-files li:nth-child(3) .index-file::after { top: 64%; rotate: 4deg; }
+.index-files li:nth-child(4) .index-file::after { top: 38%; rotate: 11deg; right: clamp(1rem, 7vw, 9.5rem); }
+.index-files li:nth-child(5) .index-file::after { top: 58%; rotate: -8deg; }
+
 .index-file:hover::after, .index-file:focus-visible::after {
   color: var(--blood-hot);
   opacity: 1;
   rotate: -3deg;
+  /* a dark backing keeps the stamp legible when it lands on the peeking portrait */
+  background: rgb(16 13 10 / 0.72);
 }
 
 .index-file {
@@ -224,37 +249,27 @@
   grid-template-columns: minmax(7rem, 16vw) 1fr minmax(140px, 250px);
   align-items: center;
   gap: 1.5rem;
-  padding: clamp(1.2rem, 3.5vh, 2.6rem) var(--gutter);
-  min-height: 17vh;
+  padding: clamp(1.1rem, 3vh, 2.2rem) var(--gutter);
+  min-height: 14vh;
   text-decoration: none;
   border-bottom: 1px solid rgb(217 210 197 / 0.16);
   overflow: clip;
   transition: background 0.4s var(--ease-quart);
 }
 
-.index-file::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 0.5rem;
-  background: var(--blood-hot);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.35s var(--ease-quart);
-}
-
 .index-file:hover, .index-file:focus-visible {
   background: rgb(140 20 32 / 0.14);
 }
 
-.index-file:hover::before, .index-file:focus-visible::before { transform: scaleY(1); }
-
 .if-num {
+  position: relative;
+  z-index: 0;
+  margin-right: -0.3em;
   font-family: var(--f-display);
   font-size: clamp(3rem, 8vw, 7.5rem);
   line-height: 0.8;
   color: transparent;
-  -webkit-text-stroke: 2px rgb(217 210 197 / 0.34);
+  -webkit-text-stroke: 2px rgb(217 210 197 / 0.5);
   transition: color 0.4s, -webkit-text-stroke-color 0.4s;
 }
 
@@ -263,7 +278,7 @@
   -webkit-text-stroke-color: var(--blood-hot);
 }
 
-.if-body { display: grid; gap: 0.45rem; }
+.if-body { position: relative; z-index: 1; display: grid; gap: 0.45rem; }
 
 .if-title {
   font-family: var(--f-display);
@@ -283,22 +298,23 @@
 .if-quote {
   font-family: var(--f-serif);
   font-style: italic;
-  font-size: var(--small);
+  font-size: 0.98rem;
   color: var(--dirty);
   max-width: 44ch;
-  opacity: 0;
-  translate: 0 8px;
-  transition: opacity 0.4s var(--ease-quart) 0.05s, translate 0.4s var(--ease-quart) 0.05s;
+  opacity: 0.82;
+  transition: opacity 0.4s var(--ease-quart) 0.05s;
 }
 
-.index-file:hover .if-quote, .index-file:focus-visible .if-quote { opacity: 1; translate: 0 0; }
+.index-file:hover .if-quote, .index-file:focus-visible .if-quote { opacity: 1; }
 
 .if-peek {
   position: relative;
+  z-index: 2;
   height: 100%;
   min-height: 7rem;
 }
 
+/* every row carries its ghost exhibit at rest; hover develops the print */
 .if-peek img {
   position: absolute;
   right: 0;
@@ -306,12 +322,15 @@
   height: 150%;
   width: auto;
   max-width: none;
-  opacity: 0;
-  translate: 0 22px;
+  opacity: 0.44;
+  translate: 0 8px;
   rotate: 2deg;
   transition: opacity 0.45s var(--ease-quart), translate 0.45s var(--ease-quart);
-  filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.55));
+  filter: brightness(1.28) drop-shadow(0 6px 18px rgb(0 0 0 / 0.55));
 }
+
+/* the bright litho would outshine the busts at an even opacity; tune per asset */
+.index-files li:nth-child(4) .if-peek img { opacity: 0.26; }
 
 .index-file:hover .if-peek img, .index-file:focus-visible .if-peek img { opacity: 1; translate: 0 0; }
 
@@ -411,6 +430,9 @@
 .spread-copy p:not(.lede) {
   max-width: 52ch;
   color: var(--dirty);
+  font-family: var(--f-serif);
+  font-size: 1.06rem;
+  line-height: 1.65;
 }
 
 .jung-block {
@@ -432,8 +454,10 @@
   translate: -50% 0;
   width: 6.5rem;
   height: 1.7rem;
-  background: rgb(236 225 203 / 0.4);
+  background: linear-gradient(rgb(240 233 219 / 0.5), rgb(228 218 196 / 0.38));
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.28);
   rotate: -2deg;
+  clip-path: polygon(0 12%, 4% 0, 96% 6%, 100% 84%, 97% 100%, 3% 92%);
 }
 
 .jung-photo { position: relative; }
@@ -510,7 +534,7 @@
     url('/textures/paper.png') repeat,
     var(--paper);
   background-blend-mode: multiply;
-  clip-path: polygon(0 100%, 0 62%, 3% 78%, 7% 52%, 11% 70%, 16% 44%, 21% 66%, 26% 50%, 31% 72%, 36% 48%, 41% 64%, 47% 42%, 52% 68%, 57% 52%, 62% 74%, 67% 46%, 72% 62%, 78% 40%, 83% 70%, 88% 54%, 93% 72%, 97% 50%, 100% 66%, 100% 100%);
+  clip-path: polygon(0 100%, 0 58%, 2% 74%, 4% 66%, 9% 38%, 12% 72%, 17% 60%, 19% 30%, 24% 68%, 30% 56%, 33% 78%, 38% 34%, 44% 62%, 46% 48%, 53% 82%, 58% 44%, 61% 58%, 68% 26%, 71% 64%, 77% 52%, 80% 76%, 86% 36%, 90% 68%, 94% 58%, 97% 42%, 100% 70%, 100% 100%);
 }
 
 .ch-myth .ch-file { color: var(--ink-soft); }
@@ -570,7 +594,9 @@
 .cave {
   max-width: 1050px;
   margin: var(--sect) auto 0;
-  padding: 0 var(--gutter);
+  /* top clearance keeps THE SUN label clear of the fixed masthead after anchor jumps */
+  padding: 2.2rem var(--gutter) 0;
+  scroll-margin-top: 5rem;
 }
 
 .cave-svg {
@@ -582,12 +608,12 @@
 .cave-line, .cave-ray {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 2.5;
+  stroke-width: 3.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.cave-ray { stroke: var(--blood); stroke-dasharray: 6 8; stroke-width: 2; }
+.cave-ray { stroke: var(--blood); stroke-dasharray: 6 8; stroke-width: 2.6; }
 
 .cave-fire-core { fill: var(--blood-hot); }
 
@@ -613,7 +639,7 @@
   font-size: clamp(1rem, 0.95rem + 0.5vw, 1.3rem);
 }
 
-.cave-step { opacity: 0.25; transition: opacity 0.5s var(--ease-quart); }
+.cave-step { opacity: 0.55; transition: opacity 0.5s var(--ease-quart); }
 .cave-step.is-lit { opacity: 1; }
 
 .cave-src {
@@ -646,7 +672,7 @@
   box-shadow: var(--shadow-paper-flat);
 }
 
-.art-medusa { max-width: 260px; rotate: 2deg; }
+.art-medusa { max-width: 260px; rotate: 2deg; align-self: flex-start; margin-top: 1.5rem; }
 
 .art-medusa img {
   border-radius: 50%; /* the artifact itself is a round shield */
@@ -750,14 +776,22 @@
 
 .system-portrait {
   position: absolute;
-  top: 4svh;
-  height: min(72svh, 760px);
+  bottom: 0;
+  height: min(76svh, 800px);
   width: auto;
   opacity: 0.92;
 }
 
 .system-left .system-portrait { right: -6%; }
-.system-right .system-portrait { left: -6%; scale: -1 1; }
+
+.system-right .system-portrait {
+  left: -6%;
+  scale: -1 1;
+  filter: brightness(0.86);
+  /* feather the engraving's rectangular plate edges into the dark field */
+  mask-image: radial-gradient(88% 94% at 50% 46%, black 58%, transparent 94%);
+  -webkit-mask-image: radial-gradient(88% 94% at 50% 46%, black 58%, transparent 94%);
+}
 
 .system-h2 {
   position: absolute;
@@ -767,7 +801,8 @@
   translate: -50% 0;
   white-space: nowrap;
   font-size: clamp(2.6rem, 8.5vw, 9.5rem);
-  text-shadow: 0 3px 14px rgb(0 0 0 / 0.55), 0 8px 44px rgb(0 0 0 / 0.5);
+  /* a tight misregistration echo, like the busts, not a faux-3D sticker */
+  text-shadow: 2px 2px 0 rgb(10 8 6 / 0.45);
 }
 
 .system-quote {
@@ -776,11 +811,14 @@
   max-width: 30rem;
 }
 
+/* a halo that hugs the glyphs keeps both quotes legible over the portraits
+   without a visible scrim panel */
 .system-quote p {
   font-family: var(--f-serif);
   font-size: clamp(1.1rem, 1rem + 0.9vw, 1.6rem);
   line-height: 1.35;
   color: var(--paper);
+  text-shadow: 0 0 6px rgb(10 8 6 / 0.9), 0 0 16px rgb(10 8 6 / 0.75), 0 1px 2px rgb(10 8 6 / 0.9);
 }
 
 .system-quote cite {
@@ -790,7 +828,8 @@
   font-style: normal;
   font-size: var(--label);
   letter-spacing: 0.12em;
-  color: rgb(236 225 203 / 0.65);
+  color: rgb(236 225 203 / 0.85);
+  text-shadow: 0 0 5px rgb(10 8 6 / 0.9), 0 0 12px rgb(10 8 6 / 0.8), 0 1px 2px rgb(10 8 6 / 0.9);
 }
 
 .system-deck {
@@ -818,24 +857,32 @@
   margin-inline: auto;
 }
 
+/* the litho leans into the headline's column: type and artifact overlap,
+   so this hero does not repeat the Self chapter's formula */
 .rumor-litho {
   position: relative;
+  z-index: 0;
   justify-self: end;
-  max-width: min(480px, 100%);
+  max-width: min(520px, 100%);
+  margin-left: clamp(-9rem, -9vw, -2rem);
   padding: 1.1rem 1.1rem 1rem;
-  rotate: 1.6deg;
+  rotate: 2.4deg;
 }
+
+.ch-rumor .ch-h2 { position: relative; z-index: 1; }
 
 .rumor-litho::before {
   content: '';
   position: absolute;
   top: -0.8rem;
-  left: 50%;
+  left: 44%;
   translate: -50% 0;
   width: 6rem;
   height: 1.6rem;
-  background: rgb(236 225 203 / 0.35);
-  rotate: -2deg;
+  background: linear-gradient(rgb(240 233 219 / 0.48), rgb(228 218 196 / 0.36));
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.28);
+  rotate: 3deg;
+  clip-path: polygon(0 16%, 5% 0, 95% 8%, 100% 80%, 96% 100%, 2% 90%);
 }
 
 .rumor-litho img { filter: sepia(0.25) contrast(1.05); }
@@ -891,15 +938,25 @@
   text-align: center;
 }
 
+.ch-question .ch-file {
+  position: relative;
+  z-index: 2;
+  background: rgb(16 13 10 / 0.75);
+  padding: 0.45rem 0.9rem;
+}
+
+.ch-question .ch-cat { color: var(--dirty); }
+
 .scatter { position: absolute; inset: 0; pointer-events: none; }
 
+/* few, large, legible: fragments live in the negative space around the outline type */
 .scatter-frag {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: clamp(90px, 12vw, 190px);
+  width: clamp(120px, 16vw, 260px);
   height: auto;
-  opacity: calc(0.2 + var(--p, 0) * 0.55);
+  opacity: calc(0.28 + var(--p, 0) * 0.5);
   transform:
     translate(-50%, -50%)
     translate3d(calc(var(--fx) * var(--p, 0) * 1vw), calc(var(--fy) * var(--p, 0) * 1vh), 0)
@@ -907,21 +964,26 @@
     scale(calc(0.6 + var(--p, 0) * 0.4));
 }
 
-.frag-a { --fx: -38; --fy: -26; --fr: -18; }
-.frag-b { --fx: 36; --fy: -30; --fr: 14; }
-.frag-c { --fx: -42; --fy: 22; --fr: 10; }
-.frag-d { --fx: 40; --fy: 26; --fr: -12; }
+.frag-a { --fx: -40; --fy: -28; --fr: -16; }
+.frag-c { --fx: -43; --fy: 25; --fr: 10; }
+.frag-d { --fx: 46; --fy: 23; --fr: -10; }
 
-.frag-paper {
-  background: url('/textures/paper.png') repeat, var(--paper-dim);
-  background-blend-mode: multiply;
-  width: clamp(70px, 9vw, 150px);
-  aspect-ratio: 3 / 4;
-  box-shadow: var(--shadow-paper);
+/* the bootprint anchors the composition at full strength, clipping only the final N */
+.frag-a { opacity: calc(0.38 + var(--p, 0) * 0.55); filter: brightness(1.3) contrast(1.05); }
+.frag-d {
+  width: clamp(140px, 17vw, 290px);
+  opacity: calc(0.55 + var(--p, 0) * 0.45);
+  filter: brightness(1.35) contrast(1.08);
 }
 
-.fp-a { --fx: -18; --fy: 34; --fr: 24; }
-.fp-b { --fx: 16; --fy: -38; --fr: -28; }
+.frag-paper {
+  background: rgb(236 225 203 / 0.28);
+  width: clamp(70px, 9vw, 150px);
+  aspect-ratio: 3 / 4;
+  box-shadow: none;
+}
+
+.fp-a { --fx: -18; --fy: 36; --fr: 24; }
 
 /* the finale headline is hollow — outlined, not filled — with a stamped ? */
 .question-h2 { position: relative; z-index: 2; }
@@ -931,27 +993,33 @@
   -webkit-text-stroke: 3px var(--paper);
 }
 
+/* the mark on the last file is a real stamp, not clip-art punctuation */
 .question-h2::after {
-  content: '?';
+  content: 'UNRESOLVED';
   position: absolute;
-  right: -0.55em;
-  top: -0.18em;
-  font-size: 0.42em;
+  right: -1.2em;
+  top: -0.9em;
+  font-family: var(--f-mono);
+  font-size: clamp(0.85rem, 0.72rem + 0.55vw, 1.15rem);
   line-height: 1;
+  letter-spacing: 0.16em;
+  font-weight: 500;
   color: var(--blood-hot);
   -webkit-text-stroke: 0;
-  border: 4px solid var(--blood-hot);
-  padding: 0.08em 0.28em;
-  rotate: 9deg;
+  border: 3px solid var(--blood-hot);
+  padding: 0.4em 0.7em;
+  rotate: 8deg;
+  opacity: 0.92;
+  white-space: nowrap;
 }
 
 .rumor-ghost {
   position: absolute;
   z-index: 0;
-  right: clamp(-2rem, 2vw, 8rem);
-  top: -6svh;
+  left: clamp(1rem, 6vw, 10rem);
+  top: 42svh;
   font-family: var(--f-display);
-  font-size: clamp(9rem, 26vw, 30rem);
+  font-size: clamp(8rem, 19vw, 22rem);
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 2px rgb(217 210 197 / 0.14);
@@ -962,15 +1030,15 @@
 .question-deck {
   position: relative;
   z-index: 2;
-  margin-top: 2rem;
+  margin-top: 2.6rem;
   font-family: var(--f-serif);
-  font-size: clamp(1.05rem, 1rem + 0.7vw, 1.5rem);
+  font-size: clamp(1.15rem, 1.05rem + 1vw, 1.75rem);
   line-height: 1.55;
-  color: var(--dirty);
+  color: var(--paper);
   max-width: 52ch;
 }
 
-.question-deck em { color: var(--paper); }
+.question-deck em { color: var(--blood-hot); }
 
 .ch-question .ch-body { padding: calc(var(--sect) * 0.4) 0 var(--sect); }
 
@@ -987,6 +1055,7 @@
   color: var(--paper);
   max-width: 28ch;
   margin-inline: auto;
+  text-wrap: balance;
 }
 
 .closing-line em { color: var(--blood-hot); font-style: italic; }
@@ -1028,21 +1097,36 @@
 
 .colophon-group h3 {
   font-family: var(--f-display);
-  font-size: 1rem;
+  font-size: 1.2rem;
   letter-spacing: 0.02em;
   color: var(--paper);
   margin-bottom: 0.9rem;
 }
 
+/* entries are filed like everything else: accession code, then the record in the document voice */
 .colophon-group li {
-  font-size: 0.86rem;
-  line-height: 1.75;
+  position: relative;
+  font-family: var(--f-serif);
+  font-size: 0.94rem;
+  line-height: 1.65;
   color: var(--dirty);
-  margin-bottom: 0.65rem;
-  max-width: 60ch;
+  margin-bottom: 0.7rem;
+  max-width: 58ch;
+  padding-left: 4.4rem;
 }
 
-.colophon-group ul { padding-left: 1rem; }
+.colophon-group ul { padding-left: 0; list-style: none; }
+
+.col-code {
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--blood-hot);
+  white-space: nowrap;
+}
 
 .colophon-note {
   margin-top: 3rem;
@@ -1053,6 +1137,11 @@
 }
 
 /* ════ RESPONSIVE ════════════════════════════════════════════════ */
+@media (max-width: 1100px) and (min-width: 761px) {
+  /* tablet: pull the Self hero's composition up into the first screen */
+  .ch-self .ch-hero { min-height: 76svh; }
+}
+
 @media (max-width: 960px) {
   .system-h2 { top: 3svh; }
 
@@ -1066,11 +1155,33 @@
 
   .sorter { grid-template-columns: 1fr; }
 
-  .sorter-deck { min-height: 300px; }
+  .sorter-deck { min-height: 280px; }
+
+  .sorter-status { grid-column: 1 / -1; }
+
+  .board-head { grid-template-columns: 1fr; gap: 0.9rem; }
+
+  .board-legend { margin-left: 0; }
+}
+
+@media (hover: none) {
+  /* no hover surface: the index epigraphs are simply present */
+  .if-quote { opacity: 1; translate: 0 0; }
 }
 
 @media (max-width: 760px) {
   /* recomposed collages: fewer layers, stacked flow, lighter motion */
+  .masthead {
+    background: rgb(21 17 14);
+    border-bottom-color: rgb(217 210 197 / 0.12);
+  }
+
+  .masthead-nav a { padding: 0.65rem 0.45rem; }
+
+  .index { padding-top: calc(var(--sect) * 0.4); }
+
+  .index-kicker { margin-bottom: 1.1rem; }
+
   .opening-portrait { right: -5%; height: 68svh; }
 
   .sheet-a { left: -8%; top: 4%; width: 72vmin; height: 96vmin; }
@@ -1081,6 +1192,14 @@
   .opening-cta { left: var(--gutter); }
 
   .index-file { grid-template-columns: minmax(4.5rem, 20vw) 1fr; }
+
+  /* numerals sit square in their column so strokes never cross the keywords */
+  .index-files li:nth-child(n) .if-num {
+    translate: 0 0;
+    rotate: 0deg;
+    margin-right: 0;
+    font-size: clamp(2.6rem, 13vw, 4.2rem);
+  }
 
   .if-peek { display: none; }
 
@@ -1122,7 +1241,15 @@
 
   .ch-h2-ink { text-align: left; }
 
-  .myth-deck { position: relative; inset: auto; margin: 2rem 0 0; }
+  /* filed note: a cream scrim keeps the intro legible where it crosses the bust */
+  .myth-deck {
+    position: relative;
+    inset: auto;
+    margin: 2rem 0 0;
+    background: rgb(240 233 219 / 0.93);
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow-paper-flat);
+  }
 
   .ch-hero-myth { min-height: 0; padding-bottom: 3rem; }
 
@@ -1140,13 +1267,15 @@
     width: 100%;
   }
 
+  .system-h2 { padding-inline: 0.6rem; }
+
   .system-half { min-height: 78svh; }
 
   .system-portrait { height: min(52svh, 480px); top: 2svh; }
 
   .ch-hero-rumor { grid-template-columns: 1fr; min-height: 0; padding-bottom: 2rem; }
 
-  .rumor-ghost { font-size: clamp(7rem, 30vw, 12rem); top: -2svh; }
+  .rumor-ghost { font-size: clamp(7rem, 30vw, 12rem); top: -2svh; bottom: auto; left: auto; right: 0.5rem; }
 
   .dossier-sheet { grid-template-columns: 1fr; }
 
@@ -1172,19 +1301,22 @@
 
   .board-subject { display: none; }
 
-  .scatter-frag { opacity: calc(0.1 + var(--p, 0) * 0.3); }
+  .scatter-frag { opacity: calc(0.18 + var(--p, 0) * 0.42); }
+
+  /* the bootprint hugs the headline instead of drifting under the deck copy */
+  .frag-d { opacity: calc(0.32 + var(--p, 0) * 0.38); --fy: 10; }
 
   .ch-question .ch-file, .question-h2, .question-deck { position: relative; z-index: 2; }
 
   .question-h2::after { right: 0.1em; }
 
-  .rumor-litho { justify-self: start; }
+  .rumor-litho { justify-self: start; margin-left: 0; }
 
   .board-grid { grid-template-columns: 1fr 1fr; }
 
   .clip { max-width: none; }
 
-  .clip:nth-child(n) { margin-top: 0.6rem; }
+  .clip:nth-child(n) { margin-top: 0.6rem; margin-left: 0; }
 }
 
 @media (max-width: 560px) {
@@ -1192,16 +1324,66 @@
 
   .masthead { padding-inline: 1rem; }
 
-  .masthead-brand { font-size: 0.62rem; letter-spacing: 0.08em; }
+  .masthead-brand { font-size: 0.7rem; letter-spacing: 0.1em; }
+
+  /* the seal + R.A. is enough of a wordmark on a phone */
+  .brand-long { display: none; }
+
+  .masthead-nav { padding-right: 0.4rem; }
 
   .board { padding: 1.2rem 0.9rem; }
 
   .board-tools { flex-direction: column; align-items: flex-start; }
+
+  /* the gauge folds: track on top at full width, labels beneath it, nothing clips */
+  .board-meter {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.55rem 0;
+    padding: 0.85rem 1rem 0.75rem;
+    rotate: 0deg;
+  }
+
+  .bm-track { width: 100%; order: -1; }
+
+  .bm-refuted { margin-right: auto; }
+
+  .sorter { gap: 1.2rem; }
+
+  .sorter-deck { min-height: 235px; }
+
+  .sorter-hint { white-space: normal; }
+
+  /* tabs stack into two filed rows instead of a clipped scroll strip */
+  .dossier-tabs { flex-wrap: wrap; overflow-x: visible; }
+
+  /* keep the hollow headline off the viewport edges */
+  .question-h2 { font-size: clamp(3rem, 11.4vw, 5.6rem); }
+
+  /* title enters the first screen sooner; intro copy gets its own dark scrim */
+  .ch-question .ch-head { min-height: 86svh; }
+
+  .question-deck { background: rgb(16 13 10 / 0.78); padding: 0.9rem 1rem; }
+
+  .frag-c { opacity: calc(0.1 + var(--p, 0) * 0.22); }
+
+  /* kicker stacks under the FILE tag, aligned to its edge */
+  .ch-file { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+
+  .system-h2 { font-size: clamp(2.2rem, 10vw, 3.6rem); }
+
+  /* no room between headline and deck copy for the stamp on a phone */
+  .question-h2::after { display: none; }
 }
 
 @media (min-width: 1900px) {
   /* ultrawide: cap line lengths, keep the collage dense, let the room breathe */
   .ch-head, .spread, .clip-row, .ch-hero-rumor { max-width: 1720px; margin-inline: auto; }
+
+  .board { max-width: 1620px; }
+
+  .board-grid { grid-template-columns: repeat(4, 1fr); }
 
   .opening-portrait { right: 20%; height: min(90svh, 980px); }
 
@@ -1221,5 +1403,50 @@
 
   .system-split { margin: 0; }
 
+  /* the red half's upper field carries a ghost case numeral instead of a void */
+  .system-left::before {
+    content: '03';
+    position: absolute;
+    top: 6%;
+    left: 5%;
+    font-family: var(--f-display);
+    font-size: clamp(8rem, 11vw, 15rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(236 225 203 / 0.14);
+    pointer-events: none;
+  }
+
   .scatter-frag { opacity: calc(0.2 + var(--p, 0) * 0.55); }
+
+  /* the right field of the Self hero carries a faint catalog mark, not a void */
+  .ch-self .ch-hero::after {
+    content: 'FILE 01 · OPENED';
+    position: absolute;
+    right: 0;
+    top: 18%;
+    writing-mode: vertical-rl;
+    font-family: var(--f-mono);
+    font-size: 1rem;
+    letter-spacing: 0.5em;
+    color: rgb(217 210 197 / 0.22);
+    border-left: 1px solid rgb(217 210 197 / 0.14);
+    padding-left: 1.2rem;
+  }
+
+  /* and a torn halftone of Jung foreshadows the spread below */
+  .ch-self .ch-hero::before {
+    content: '';
+    position: absolute;
+    right: 5%;
+    bottom: 9%;
+    width: 330px;
+    aspect-ratio: 1304 / 1400;
+    background: url('/portraits/jung_halftone.webp') center / contain no-repeat;
+    opacity: 0.42;
+    rotate: 4deg;
+    mask-image: url('/textures/torn-b.png');
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+  }
 }

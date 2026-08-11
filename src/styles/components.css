@@ -29,10 +29,35 @@
 .clip:nth-child(3n)     { mask-image: url('/textures/torn-d.png'); }
 .clip { mask-size: 100% 100%; -webkit-mask-size: 100% 100%; }
 
+/* the first clipping of each row is the lead artifact, not a peer card */
+.clip:first-child {
+  flex: 1 1 min(540px, 100%);
+  max-width: 640px;
+  padding: 1.9rem 1.8rem 1.5rem;
+}
+
+.clip:first-child .clip-title { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.3rem); }
+
+/* aged unevenly, and two files were shoved into the drawer overlapping
+   (brightness only: sepia would shift the red ink stamps toward olive) */
+.clip:nth-child(3n + 2) { filter: brightness(0.96); }
+.clip:nth-child(4n + 3) { filter: brightness(1.035); }
+.clip:nth-child(4) { margin-left: -2.4rem; z-index: 1; }
+.clip:nth-child(6) { margin-left: -1.6rem; margin-top: 3.6rem; }
+
 .clip:hover,
 .clip:focus-visible {
   transform: translateY(-6px);
   box-shadow: var(--shadow-paper-lift);
+}
+
+/* masks and clip-paths swallow outlines, so masked interactives carry an inset ring */
+.clip:focus-visible,
+.ev-card:focus-visible,
+.sorter-bin:focus-visible,
+.dossier-tab:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--blood-hot);
 }
 
 .clip-kicker {
@@ -94,9 +119,12 @@
 }
 
 .panel::backdrop {
-  background: rgb(10 8 6 / 0.88);
-  backdrop-filter: grayscale(0.6);
+  background: rgb(10 8 6 / 0.93);
+  backdrop-filter: grayscale(0.7) blur(2px);
 }
+
+/* the clipping whose file is open recedes so its headline isn't duplicated */
+.clip.is-open-source { opacity: 0.12; }
 
 .panel-doc {
   background:
@@ -110,12 +138,13 @@
   box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
   border-top: 6px solid var(--blood);
   scrollbar-width: thin;
-  scrollbar-color: var(--paper-shadow) transparent;
+  scrollbar-color: var(--blood) transparent;
 }
 
-.panel-doc::-webkit-scrollbar { width: 8px; }
+.panel-doc::-webkit-scrollbar { width: 7px; }
 .panel-doc::-webkit-scrollbar-track { background: transparent; }
-.panel-doc::-webkit-scrollbar-thumb { background: var(--paper-shadow); }
+.panel-doc::-webkit-scrollbar-thumb { background: var(--blood); }
+.panel-doc::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 
 .panel[open] .panel-doc { animation: panel-in 0.4s var(--ease-quart); }
 
@@ -181,12 +210,29 @@
   margin-top: 0.7rem;
 }
 
+/* the document interior speaks in the document voice */
 .panel-body p {
-  max-width: 62ch;
+  max-width: 60ch;
   margin-bottom: 1rem;
+  font-family: var(--f-serif);
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 
-.panel-tag { margin-bottom: 1.1rem; }
+.panel-tag {
+  margin-bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.panel-tag-gloss {
+  font-family: var(--f-mono);
+  font-size: var(--label);
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
 
 .panel-sources {
   margin-top: 1.6rem;
@@ -262,6 +308,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--gutter);
+  scroll-margin-top: 5rem;
 }
 
 .dossier-tabs {
@@ -328,10 +375,13 @@
 .dossier-col[data-side='communism'] .dossier-name { color: var(--blood); }
 .dossier-col[data-side='capitalism'] .dossier-name { color: var(--ink); }
 
+/* definitions read as a typed record, not slide-deck bullets */
 .dossier-content p {
   position: relative;
-  font-size: var(--small);
-  line-height: 1.55;
+  font-family: var(--f-serif);
+  font-size: 1.03rem;
+  line-height: 1.58;
+  color: var(--ink);
   padding-left: 1.15rem;
   margin-bottom: 0.85rem;
   max-width: 46ch;
@@ -341,9 +391,9 @@
   content: '';
   position: absolute;
   left: 0;
-  top: 0.5em;
-  width: 0.5rem;
-  height: 0.5rem;
+  top: 0.72em;
+  width: 0.6rem;
+  height: 2px;
   background: var(--blood);
 }
 
@@ -380,43 +430,71 @@
 
 .board-subject {
   position: absolute;
-  z-index: 2;
-  right: clamp(-1rem, 1vw, 2rem);
-  top: -1.6rem;
-  width: clamp(90px, 11vw, 170px);
+  z-index: 1;
+  right: 1.2rem;
+  top: -1.2rem;
+  width: clamp(90px, 10vw, 150px);
   rotate: 3deg;
   pointer-events: none;
+}
+
+/* tablet: the astronaut steps back so he never crowds the nav or covers the claim */
+@media (max-width: 1100px) {
+  .board-subject {
+    width: clamp(76px, 9vw, 120px);
+    top: 0.6rem;
+    right: 0.4rem;
+  }
 }
 
 .board-subject img { filter: drop-shadow(-8px 10px 20px rgb(0 0 0 / 0.6)); }
 
 .board-subject figcaption {
+  position: relative;
+  z-index: 1;
   margin-top: 0.5rem;
   font-family: var(--f-mono);
   font-size: 0.62rem;
   letter-spacing: 0.1em;
-  color: var(--dirty-dim);
+  color: var(--dirty);
   text-align: right;
   white-space: nowrap;
+  background: rgb(12 10 8 / 0.55);
+  padding: 0.15em 0.35em;
 }
 
-.board-head { text-align: center; margin-bottom: 2rem; }
+/* three tiers, off-axis: the claim dominates, the instrument reads as one object,
+   the archivist's note sits ragged-left like a typed memo */
+.board-head {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 0.9rem 2.5rem;
+  align-items: center;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
 
 .board-title {
+  grid-column: 1 / -1;
   font-family: var(--f-mono);
   font-size: var(--label);
   font-weight: 500;
   letter-spacing: 0.22em;
   color: var(--dirty-dim);
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.2rem;
 }
+
+.bh-claim { display: grid; gap: 0.55rem; justify-items: start; }
+
+.bh-instrument { display: grid; justify-items: start; }
 
 .board-claim-label {
   font-family: var(--f-mono);
   font-size: var(--label);
   letter-spacing: 0.14em;
   color: var(--blood-hot);
-  margin-bottom: 0.5rem;
 }
 
 .board-claim {
@@ -436,42 +514,54 @@
   -webkit-mask-size: 100% 100%;
 }
 
+/* the gauge is a paper instrument, not a dashboard slider */
 .board-meter {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
   justify-content: center;
-  margin-top: 1.5rem;
+  width: fit-content;
+  margin: 0;
+  padding: 1rem 1.7rem 0.9rem;
+  background:
+    url('/textures/paper.png') repeat,
+    var(--paper);
+  background-blend-mode: multiply;
+  box-shadow: var(--shadow-paper-flat);
+  mask-image: url('/textures/torn-c.png');
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  rotate: 1.2deg;
 }
 
 .bm-label {
   font-family: var(--f-mono);
   font-size: var(--label);
   letter-spacing: 0.12em;
+  font-weight: 500;
 }
 
-.bm-refuted { color: var(--blood-hot); }
-.bm-supported { color: var(--dirty-dim); }
+.bm-refuted { color: var(--blood); }
+.bm-supported { color: var(--ink-soft); }
 
 .bm-track {
   position: relative;
-  width: min(340px, 40vw);
+  width: min(280px, 30vw);
   height: 14px;
   background:
-    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgb(217 210 197 / 0.22) calc(10% - 1px) 10%),
-    rgb(0 0 0 / 0.5);
-  border: 1px solid var(--dirty-dim);
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), rgb(40 30 20 / 0.45) calc(10% - 2px) 10%);
+  border-block: 2px solid var(--ink);
 }
 
 .bm-track::before {
   content: '';
   position: absolute;
   left: 50%;
-  top: -4px;
-  bottom: -4px;
+  top: -5px;
+  bottom: -5px;
   width: 2px;
   translate: -50% 0;
-  background: rgb(217 210 197 / 0.45);
+  background: var(--ink-soft);
 }
 
 .bm-needle {
@@ -499,25 +589,73 @@
 }
 
 .board-verdict {
-  margin-top: 0.9rem;
+  margin-top: 0.3rem;
   font-family: var(--f-mono);
   font-size: var(--small);
   letter-spacing: 0.06em;
   color: var(--dirty);
   min-height: 1.6em;
+  max-width: 46ch;
 }
 
 .board-verdict strong { color: var(--blood-hot); letter-spacing: 0.12em; }
 
+/* flex-wrap: the key breaks at item boundaries and can never run off the board */
 .board-legend {
-  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.7em;
+  row-gap: 0.25em;
+  margin: 0.6rem 0 0 0.9rem;
+  max-width: 36ch;
   font-family: var(--f-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  color: var(--dirty-dim);
-  max-width: 62ch;
-  margin-inline: auto;
-  line-height: 1.7;
+  letter-spacing: 0.1em;
+  color: oklch(0.7 0.015 75);
+  line-height: 1.5;
+  rotate: -0.8deg;
+}
+
+.bl-key {
+  display: inline-block;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  padding: 0.2em 0.55em;
+  margin-right: 0.9em;
+  rotate: -1.5deg;
+  font-weight: 500;
+}
+
+.bl-item { white-space: nowrap; }
+
+.bm-note {
+  margin-top: 0.5rem;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--dirty);
+  max-width: 38ch;
+}
+
+.board-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  max-width: 52ch;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: var(--small);
+  line-height: 1.6;
+  color: var(--dirty);
+  rotate: -0.4deg;
+}
+
+.bn-label {
+  font-family: var(--f-mono);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
 }
 
 .board-grid {
@@ -553,16 +691,35 @@
   -webkit-mask-size: 100% 100%;
 }
 
-/* under the UV lamp everything dims uniformly except what the hand is on */
-.board.is-lamp-on .ev-card { filter: brightness(0.42) saturate(0.75); }
-.board.is-lamp-on .ev-card:hover, .board.is-lamp-on .ev-card:focus-visible { filter: none; }
+/* under the UV lamp the hidden ink owns the layer; cards stay legible-dim, never fully lit */
+.board.is-lamp-on .ev-card { filter: brightness(0.16) saturate(0.6); }
+.board.is-lamp-on .ev-card:hover, .board.is-lamp-on .ev-card:focus-visible { filter: brightness(0.4) saturate(0.75); }
 .board.is-lamp-on .board-head { filter: brightness(0.55); }
 .board.is-lamp-on .board-subject { filter: brightness(0.45); }
 
-.ev-card:nth-child(4n + 1) { mask-image: url('/textures/torn-a.png'); rotate: -1.2deg; }
-.ev-card:nth-child(4n + 2) { mask-image: url('/textures/torn-d.png'); rotate: 1deg; }
-.ev-card:nth-child(4n + 3) { mask-image: url('/textures/torn-b.png'); rotate: -0.6deg; }
-.ev-card:nth-child(4n)     { mask-image: url('/textures/torn-c.png'); rotate: 1.7deg; }
+.ev-card:nth-child(4n + 1) { mask-image: url('/textures/torn-a.png'); rotate: -1.6deg; }
+.ev-card:nth-child(4n + 2) { mask-image: url('/textures/torn-d.png'); rotate: 1.3deg; margin-top: 1.1rem; }
+.ev-card:nth-child(4n + 3) { mask-image: url('/textures/torn-b.png'); rotate: -0.7deg; margin-top: -0.4rem; }
+.ev-card:nth-child(4n)     { mask-image: url('/textures/torn-c.png'); rotate: 2.1deg; margin-top: 0.7rem; }
+
+@media (min-width: 1200px) {
+  .ev-card:nth-child(1) { grid-column: span 2; }
+  .ev-card:nth-child(8) { grid-column: span 2; }
+}
+
+/* a few cards are taped, not pinned */
+.ev-card:nth-child(3n)::before {
+  content: '';
+  position: absolute;
+  top: -0.5rem;
+  right: 14%;
+  width: 4.2rem;
+  height: 1.3rem;
+  background: linear-gradient(rgb(240 233 219 / 0.5), rgb(228 218 196 / 0.36));
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.26);
+  rotate: 4deg;
+  clip-path: polygon(0 10%, 4% 0, 97% 8%, 100% 88%, 96% 100%, 2% 94%);
+}
 
 .ev-card:hover, .ev-card:focus-visible { transform: translateY(-5px); }
 
@@ -578,7 +735,7 @@
 }
 
 .ev-card[data-kind='verified'] .ev-kind { color: var(--blood); }
-.ev-card[data-kind='interpretation'] .ev-kind { color: var(--slate); }
+.ev-card[data-kind='interpretation'] .ev-kind { color: var(--ochre); }
 .ev-card[data-kind='missing'] .ev-kind { color: var(--ink-soft); border-style: dashed; }
 .ev-card[data-kind='contradiction'] .ev-kind { color: var(--blood-hot); }
 .ev-card[data-kind='unsupported'] .ev-kind { color: var(--ink-soft); }
@@ -595,7 +752,8 @@
 
 .ev-body {
   display: block;
-  font-size: 0.85rem;
+  font-family: var(--f-serif);
+  font-size: 0.92rem;
   line-height: 1.5;
   color: var(--ink-soft);
   margin-bottom: 0.7rem;
@@ -695,24 +853,26 @@
 
 .board.is-lamp-on .board-lamp-layer { opacity: 1; }
 
+/* hard-edged beam: on/off must be unmistakable */
 .board.is-lamp-on.has-pointer .board-lamp-layer {
-  mask-image: radial-gradient(circle 270px at var(--mx, 50%) var(--my, 50%), black 0 60%, transparent 100%);
-  -webkit-mask-image: radial-gradient(circle 270px at var(--mx, 50%) var(--my, 50%), black 0 60%, transparent 100%);
+  mask-image: radial-gradient(circle 310px at var(--mx, 50%) var(--my, 50%), black 0 72%, transparent 90%);
+  -webkit-mask-image: radial-gradient(circle 310px at var(--mx, 50%) var(--my, 50%), black 0 72%, transparent 90%);
 }
 
 .lamp-note {
   position: absolute;
   font-family: var(--f-hand);
-  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.9rem);
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.6rem);
   line-height: 1.2;
-  max-width: 24ch;
-  color: oklch(0.78 0.06 240);
-  text-shadow: 0 0 16px rgb(130 170 230 / 0.5);
+  max-width: 22ch;
+  color: oklch(0.85 0.07 235);
+  text-shadow: 0 0 24px rgb(140 180 240 / 0.8);
 }
 
 .ln-a { top: 20%; left: 12%; rotate: -4deg; }
 .ln-b { top: 44%; right: 10%; rotate: 3deg; text-align: right; }
-.ln-c { bottom: 13%; left: 32%; rotate: -2deg; }
+/* the third note claims the board's empty lower-right corner */
+.ln-c { bottom: 7%; right: 5%; left: auto; rotate: -2deg; text-align: right; }
 
 /* ── Belief sorter ─────────────────────────────────────────────── */
 .sorter {
@@ -722,10 +882,30 @@
   display: grid;
   grid-template-columns: minmax(260px, 420px) 1fr;
   gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: start;
+  /* card and drawer stack share an optical midline */
+  align-items: center;
 }
 
 .sorter-deck { position: relative; min-height: 260px; }
+
+/* progress is stamped onto the desk, not floated as UI text */
+.deck-tally {
+  position: absolute;
+  top: -2.9rem;
+  left: 0;
+  font-family: var(--f-mono);
+  font-size: var(--label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--blood-hot);
+  border: 2px solid var(--blood-hot);
+  padding: 0.28em 0.6em;
+  rotate: -2deg;
+}
+
+.sorter-bin:nth-child(1) { rotate: -0.8deg; }
+.sorter-bin:nth-child(2) { rotate: 0.9deg; width: 95%; }
+.sorter-bin:nth-child(3) { rotate: -0.5deg; width: 97.5%; justify-self: end; }
 
 .belief-card {
   position: absolute;
@@ -740,8 +920,23 @@
   transition: transform 0.45s var(--ease-quart), opacity 0.45s var(--ease-quart);
 }
 
-.belief-card[data-pos='1'] { transform: rotate(2.6deg) translate(13px, 12px); }
-.belief-card[data-pos='2'] { transform: rotate(-2.4deg) translate(-11px, 22px); }
+.belief-card[data-pos='1'] { transform: rotate(3.2deg) translate(22px, 15px); }
+.belief-card[data-pos='2'] { transform: rotate(-2.8deg) translate(-18px, 29px); }
+
+/* the working card is taped to the desk */
+.belief-card[data-pos='0']::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  translate: -50% 0;
+  width: 5.5rem;
+  height: 1.5rem;
+  background: rgb(236 228 205 / 0.45);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  rotate: -2deg;
+  clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%);
+}
 
 .belief-card.is-leaving { opacity: 0; transform: translateY(-60px) rotate(-6deg); }
 
@@ -757,8 +952,8 @@
 .belief-text {
   display: block;
   font-family: var(--f-serif);
-  font-size: clamp(1.3rem, 1.1rem + 1.3vw, 1.9rem);
-  line-height: 1.3;
+  font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.3rem);
+  line-height: 1.28;
 }
 
 .sorter-bins {
@@ -779,6 +974,17 @@
   padding: calc(1rem + 0.9em) 1.2rem 1rem;
   box-shadow: var(--shadow-paper-flat);
   transition: translate 0.25s var(--ease-quart), box-shadow 0.25s var(--ease-quart), filter 0.25s;
+}
+
+/* a faint ledger rule anchors each drawer's base, like the dossier sheets */
+.sorter-bin::after {
+  content: '';
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 0.55rem;
+  height: 1px;
+  background: rgb(40 30 20 / 0.25);
 }
 
 .sorter-bin:hover, .sorter-bin:focus-visible, .sorter-bin.is-drop-target {
@@ -802,8 +1008,10 @@
 .bin-count {
   font-family: var(--f-mono);
   font-size: var(--small);
-  color: var(--blood);
+  color: var(--ink-soft);
 }
+
+.bin-count.has-items { color: var(--blood); }
 
 .bin-hint {
   display: block;
@@ -838,18 +1046,21 @@
   font-family: var(--f-mono);
   font-size: var(--label);
   letter-spacing: 0.1em;
-  color: var(--dirty-dim);
+  color: var(--dirty);
+  white-space: nowrap;
 }
 
-.belief-card[draggable='true'] { cursor: grab; }
+.belief-card[draggable='true'] { cursor: grab; box-shadow: var(--shadow-paper-lift); }
 .belief-card[draggable='true']:active { cursor: grabbing; }
 
+/* confirmation lands directly beneath the drawers it describes */
 .sorter-status {
-  grid-column: 1 / -1;
+  grid-column: 2;
+  margin-top: 0.2rem;
   font-family: var(--f-mono);
   font-size: var(--small);
   letter-spacing: 0.06em;
-  color: var(--dirty-dim);
+  color: var(--dirty);
   min-height: 1.5em;
 }
 
