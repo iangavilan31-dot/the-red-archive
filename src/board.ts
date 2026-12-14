@@ -13,6 +13,19 @@ export function initBoard(): void {
 
   const pinned = new Set<string>()
 
+  const reset = document.getElementById('reset-board') as HTMLButtonElement
+  reset.addEventListener('click', () => {
+    for (const id of pinned) {
+      const card = cards.get(id)!
+      card.classList.remove('is-pinned')
+      card.setAttribute('aria-pressed', 'false')
+      card.querySelector('.ev-pin-label')!.textContent = 'PIN TO BOARD'
+    }
+    pinned.clear()
+    update()
+    lampBtn.focus({ preventScroll: true })
+  })
+
   // thread overlay
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
   svg.classList.add('board-threads')
@@ -69,6 +82,7 @@ export function initBoard(): void {
     let score = 0
     for (const id of pinned) score += EVIDENCE.find((e) => e.id === id)!.weight
     const pinnedCount = pinned.size
+    reset.disabled = pinnedCount === 0
 
     // score range is 0 … -16 for this case; map to needle position
     const min = EVIDENCE.reduce((a, e) => a + Math.min(0, e.weight), 0)
@@ -80,7 +94,7 @@ export function initBoard(): void {
       verdict.textContent = 'Pin evidence to weigh the claim.'
     } else if (score === 0) {
       verdict.innerHTML =
-        'Standing: <strong>+0</strong>. Everything pinned so far dissolves on inspection; the claim still holds nothing.'
+        'Standing: <strong>0</strong>. These items give no independent support to the claim.'
     } else if (score > -6) {
       verdict.innerHTML = `Standing: <strong>${score}</strong>. The claim is losing to its own evidence.`
     } else if (pinnedCount < EVIDENCE.length) {
@@ -88,7 +102,7 @@ export function initBoard(): void {
     } else {
       verdict.innerHTML =
         `Standing: <strong>${score} · CLAIM COLLAPSES</strong>. ` +
-        'Nine pieces pinned, zero support survived. This is the method: arithmetic, not cynicism.'
+        'All nine pieces are pinned. None supports the claim. The weights illustrate how the sources compare.'
     }
     drawThreads()
   }
