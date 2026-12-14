@@ -10,8 +10,8 @@
   <link rel="preload" href="./fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/old-standard-tt-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-  <script type="module" crossorigin src="./assets/index-ClVqNQIx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-EvxTD-Sf.css">
+  <script type="module" crossorigin src="./assets/index-Bp7D170M.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DZFC-7W3.css">
 </head>
 <body>
   <a class="skip-link" href="#index">Skip to the archive index</a>
@@ -22,11 +22,11 @@
   <header class="masthead">
     <p class="masthead-brand"><span class="masthead-seal" aria-hidden="true"></span>R.A.<span class="brand-long"> · RECORDS OF ACQUIRED BELIEF</span></p>
     <nav class="masthead-nav" aria-label="Chapters">
-      <a href="#ch-self" data-nav="ch-self">I</a>
-      <a href="#ch-myth" data-nav="ch-myth">II</a>
-      <a href="#ch-system" data-nav="ch-system">III</a>
-      <a href="#ch-rumor" data-nav="ch-rumor">IV</a>
-      <a href="#ch-question" data-nav="ch-question">V</a>
+      <a href="#ch-self" data-nav="ch-self" aria-label="The Self" title="The Self">I</a>
+      <a href="#ch-myth" data-nav="ch-myth" aria-label="The Myth" title="The Myth">II</a>
+      <a href="#ch-system" data-nav="ch-system" aria-label="The System" title="The System">III</a>
+      <a href="#ch-rumor" data-nav="ch-rumor" aria-label="The Rumor" title="The Rumor">IV</a>
+      <a href="#ch-question" data-nav="ch-question" aria-label="The Question" title="The Question">V</a>
     </nav>
   </header>
 
@@ -55,6 +55,20 @@
     <section class="index" id="index" aria-labelledby="index-title">
       <h2 class="visually-hidden" id="index-title">Archive index</h2>
       <p class="index-kicker">CONTENTS · FIVE FILES, ONE QUESTION</p>
+      <div class="finder" role="search" aria-label="Search the archive">
+        <label for="search-docs">Search the clippings</label>
+        <input type="search" id="search-docs" placeholder="Try Jung, Plato or a source title" autocomplete="off">
+        <select id="select-tag" aria-label="Filter by evidence">
+          <option value="">All evidence</option>
+          <option value="documented">Documented</option>
+          <option value="interpretation">Interpretation</option>
+          <option value="disputed">Disputed</option>
+          <option value="misattributed">Misattributed</option>
+        </select>
+        <button id="clear-docs" type="button">Reset</button>
+        <div id="search-count" role="status"></div>
+        <ul id="search-list" hidden></ul>
+      </div>
       <ol class="index-files">
         <li>
           <a class="index-file" href="#ch-self" data-stamp="R.A. C-01">
@@ -364,6 +378,7 @@
           </div>
           <div class="board-grid" id="board-grid"></div>
           <div class="board-tools">
+            <button type="button" class="lamp-toggle" id="reset-board" disabled>UNPIN ALL</button>
             <button class="lamp-toggle" id="lamp-toggle" aria-pressed="false">UV LAMP · INSPECT THE BOARD</button>
             <p class="board-hint">Pin each piece of evidence. Watch what the claim can actually hold.</p>
           </div>
@@ -415,6 +430,7 @@
 
     <!-- ============ COLOPHON ============ -->
     <footer class="colophon" id="colophon" aria-labelledby="t-colophon">
+      <a class="return-link" href="#index">Back to contents and search</a>
       <h2 class="colophon-title" id="t-colophon">SOURCES &amp; PROVENANCE</h2>
       <div class="colophon-cols" id="colophon-cols"></div>
       <p class="colophon-note">Set in Archivo Black, Inter, Old Standard TT, IBM Plex Mono and Caveat (SIL Open Font License).
